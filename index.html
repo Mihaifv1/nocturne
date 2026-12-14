@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0c0d">
+  <meta name="description" content="Jurnalul fotografic al lui Mihai. Oameni în trecere, orașe după apus și cerul nopții.">
+  <title>NOCTURNE — Jurnalul fotografic al lui Mihai</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/instrument-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./portfolio.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./portfolio.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">Sari la conținut</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Nocturne, acasă"><span aria-hidden="true">✦</span> NOCTURNE</a>
+      <nav class="site-nav" aria-label="Navigare principală">
+        <a href="#stories">Serii</a>
+        <a href="#archive">Arhivă</a>
+        <a href="#about">Despre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-intro">
+        <p class="eyebrow">Jurnal fotografic de Mihai</p>
+        <h1 id="hero-title"><span>Viața</span> <span>printre</span> <em>clipe.</em></h1>
+      </div>
+      <div class="hero-copy">
+        <p>Oameni în trecere, străzi după apus și lumina care rămâne când se lasă noaptea.</p>
+        <a class="text-link" href="#stories">Explorează seriile</a>
+      </div>
+      <figure class="hero-feature" id="featured" aria-label="Fotografii din jurnal">
+        <a class="hero-frame" id="featured-frame" href="./photos/DSCF0116.jpg" aria-describedby="featured-title">
+          <img class="hero-photo" src="./photos/DSCF0116.jpg" srcset="./photos/DSCF0116-small.jpg 640w, ./photos/DSCF0116.jpg 1542w" sizes="(max-width: 760px) 90vw, (max-width: 1500px) 55vw, 55rem" width="1542" height="1028" alt="Un pieton traversează strada printre farurile a două mașini și reflexiile lor pe asfalt." fetchpriority="high" draggable="false">
+        </a>
+        <figcaption class="featured-caption">
+          <span id="featured-title">Orașul, după ore</span>
+          <div class="filmstrip" id="featured-strip" role="group" aria-label="Alege un cadru de copertă" hidden></div>
+          <div class="film-controls" id="featured-controls" role="group" aria-label="Navighează printre fotografiile selectate" hidden>
+            <span class="film-count" id="featured-count" aria-hidden="true"></span>
+            <button type="button" class="icon-button" id="featured-prev" aria-label="Cadrul anterior"><span class="chevron previous" aria-hidden="true"></span></button>
+            <button type="button" class="icon-button" id="featured-next" aria-label="Cadrul următor"><span class="chevron" aria-hidden="true"></span></button>
+          </div>
+        </figcaption>
+        <span class="sr-only" id="featured-status" role="status"></span>
+      </figure>
+    </section>
+
+    <section class="wrap page-section stories-section" id="stories" aria-labelledby="stories-title">
+      <div class="section-heading">
+        <p class="eyebrow">Serii fotografice</p>
+        <h2 id="stories-title">Fragmente <em>din noapte.</em></h2>
+      </div>
+      <div class="stories-grid" id="story-grid"></div>
+      <noscript><p><a class="text-link" href="#archive">Vezi fotografiile din arhivă</a></p></noscript>
+    </section>
+
+    <section class="archive page-section" id="archive" aria-labelledby="archive-title">
+      <div class="wrap">
+        <div class="archive-heading">
+          <h2 id="archive-title" tabindex="-1">Arhivă<em>.</em></h2>
+          <p class="archive-count" id="archive-count" role="status"></p>
+        </div>
+        <div class="archive-tools" id="archive-tools" hidden>
+          <div class="filters" id="archive-filters" role="group" aria-label="Filtrează fotografiile"></div>
+          <div class="view-switch" role="group" aria-label="Mod de afișare">
+            <button class="view-button" type="button" data-view="grid" aria-pressed="true">Grilă</button>
+            <button class="view-button" type="button" data-view="index" aria-pressed="false">Index</button>
+          </div>
+        </div>
+        <div id="gallery"></div>
+        <noscript>
+          <ul class="standalone-gallery">
+<li><a href="./photos/DSCF1993.jpg"><img src="./photos/DSCF1993-small.jpg" loading="lazy" decoding="async" alt="Un scuter roșu lângă o pizzerie, pe un trotuar în lumina portocalie a străzii."><span class="gallery-title">În fața pizzeriei</span></a></li>
+<li><a href="./photos/DSCF0334.jpg"><img src="./photos/DSCF0334-small.jpg" loading="lazy" decoding="async" alt="O siluetă privită din spate, cu luminile celuilalt mal în ceața roz a serii."><span class="gallery-title">Ultimele minute de roz</span></a></li>
+<li><a href="./photos/DSCF2024.jpg"><img src="./photos/DSCF2024-small.jpg" loading="lazy" decoding="async" alt="Într-o sală întunecată, lumina cade pe câteva foi și pe un participant în roșu."><span class="gallery-title">Masa roșie</span></a></li>
+<li><a href="./photos/DSCF0116.jpg"><img src="./photos/DSCF0116-small.jpg" loading="lazy" decoding="async" alt="Un pieton traversează strada printre farurile a două mașini și reflexiile lor pe asfalt."><span class="gallery-title">Orașul, după ore</span></a></li>
+<li><a href="./photos/DSCF1935.jpg"><img src="./photos/DSCF1935-small.jpg" loading="lazy" decoding="async" alt="Mașini pe un bulevard cu cercuri de lumini aurii suspendate deasupra trecerii de pietoni."><span class="gallery-title">Sub ghirlande</span></a></li>
+<li><a href="./photos/DSCF0147.jpg"><img src="./photos/DSCF0147-small.jpg" loading="lazy" decoding="async" alt="Portret alb-negru în profil al unui bărbat care râde."><span class="gallery-title">Între două cuvinte</span></a></li>
+<li><a href="./photos/DSCF1987.jpg"><img src="./photos/DSCF1987-small.jpg" loading="lazy" decoding="async" alt="O fereastră înaltă, luminată în galben, lângă o bandă îngustă de lumină verde."><span class="gallery-title">Verde și galben</span></a></li>
+<li><a href="./photos/DSCF0178.jpg"><img src="./photos/DSCF0178-small.jpg" loading="lazy" decoding="async" alt="Doi oameni merg pe lângă o florărie cu o copertină roșie."><span class="gallery-title">Încă puțin pe jos</span></a></li>
+<li><a href="./photos/DSCF0097.jpg"><img src="./photos/DSCF0097-small.jpg" loading="lazy" decoding="async" alt="Firma rotundă și roșie a unui restaurant se aprinde deasupra străzii."><span class="gallery-title">Numărul zece</span></a></li>
+<li><a href="./photos/DSCF0275-2.jpg"><img src="./photos/DSCF0275-2-small.jpg" loading="lazy" decoding="async" alt="Un biciclist în contralumină pe malul lacului, într-un cadru alb-negru."><span class="gallery-title">Pe lângă gard</span></a></li>
+<li><a href="./photos/DSCF0284.jpg"><img src="./photos/DSCF0284-small.jpg" loading="lazy" decoding="async" alt="Razele soarelui străpung norii și desenează o dâră aurie pe apă."><span class="gallery-title">Printre nori</span></a></li>
+<li><a href="./photos/DSCF0290-3.jpg"><img src="./photos/DSCF0290-3-small.jpg" loading="lazy" decoding="async" alt="Un bărbat în cămașă roz privește în depărtare, cu lacul și norii în fundal."><span class="gallery-title">Pe mal, la apus</span></a></li>
+<li><a href="./photos/DSCF2011.jpg"><img src="./photos/DSCF2011-small.jpg" loading="lazy" decoding="async" alt="Mese goale sub treptele unei scări, lângă un brad cu lumini portocalii."><span class="gallery-title">Sub scară</span></a></li>
+<li><a href="./photos/DSCF2020.jpg"><img src="./photos/DSCF2020-small.jpg" loading="lazy" decoding="async" alt="Un telefon luminează un chip în întuneric, lângă ferestrele cu storurile trase."><span class="gallery-title">Lumina din palmă</span></a></li>
+<li><a href="./photos/DSCF2102.jpg"><img src="./photos/DSCF2102-small.jpg" loading="lazy" decoding="async" alt="Rânduri de participanți într-un amfiteatru cu pereți de cărămidă și luminatoare."><span class="gallery-title">În amfiteatru</span></a></li>
+<li><a href="./photos/DSCF1995.jpg"><img src="./photos/DSCF1995-small.jpg" loading="lazy" decoding="async" alt="Reflexia unui fotograf cu aparatul la ochi într-un geam de culoarea chihlimbarului."><span class="gallery-title">De cealaltă parte a sticlei</span></a></li>
+<li><a href="./photos/DSCF0110.jpg"><img src="./photos/DSCF0110-small.jpg" loading="lazy" decoding="async" alt="O stradă liniștită cu mașini parcate și un șir de felinare."><span class="gallery-title">Până la capătul străzii</span></a></li>
+<li><a href="./photos/DSCF0162.jpg"><img src="./photos/DSCF0162-small.jpg" loading="lazy" decoding="async" alt="Doi oameni văzuți din spate merg pe o stradă întunecată."><span class="gallery-title">În aceeași direcție</span></a></li>
+<li><a href="./photos/DSCF1975.jpg"><img src="./photos/DSCF1975-small.jpg" loading="lazy" decoding="async" alt="Șiruri de becuri portocalii se întâlnesc deasupra unei intersecții decorate de sărbători."><span class="gallery-title">Luminile din intersecție</span></a></li>
+<li><a href="./photos/DSCF0098.jpg"><img src="./photos/DSCF0098-small.jpg" loading="lazy" decoding="async" alt="Conturul luminos al unei firme dreptunghiulare pe fațada întunecată a unei clădiri."><span class="gallery-title">Geometria luminii</span></a></li>
+<li><a href="./photos/DSCF0121-2.jpg"><img src="./photos/DSCF0121-2-small.jpg" loading="lazy" decoding="async" alt="O firmă de bancomat în fața luminilor neclare ale orașului."><span class="gallery-title">Deschis, 24 de ore</span></a></li>
+<li><a href="./photos/DSCF0076.jpg"><img src="./photos/DSCF0076-small.jpg" loading="lazy" decoding="async" alt="O cafea și un laptop pe masa unei cafenele, lângă fereastră."><span class="gallery-title">O pauză între cadre</span></a></li>
+<li><a href="./photos/DSCF0038.jpg"><img src="./photos/DSCF0038-small.jpg" loading="lazy" decoding="async" alt="Lumina caldă a unui felinar printre frunze, lângă o fereastră arcuită."><span class="gallery-title">Dincolo de frunze</span></a></li>
+<li><a href="./photos/DSCF0175.jpg"><img src="./photos/DSCF0175-small.jpg" loading="lazy" decoding="async" alt="O pictură cu flori și fluturi pe peretele unei florării."><span class="gallery-title">Primăvara, noaptea</span></a></li>
+<li><a href="./photos/DSCF0091.jpg"><img src="./photos/DSCF0091-small.jpg" loading="lazy" decoding="async" alt="Ferestre arcuite luminate pe o fațadă întunecată."><span class="gallery-title">Cineva e încă acasă</span></a></li>
+<li><a href="./photos/DSCF0328.jpg"><img src="./photos/DSCF0328-small.jpg" loading="lazy" decoding="async" alt="Un disc luminos aproape de orizont se reflectă în valurile mici ale lacului."><span class="gallery-title">O linie pe apă</span></a></li>
+<li><a href="./photos/DSCF0183.jpg"><img src="./photos/DSCF0183-small.jpg" loading="lazy" decoding="async" alt="Un câmp de stele fine pe cerul întunecat."><span class="gallery-title">Când orașul tace</span></a></li>
+</ul>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="wrap page-section about" id="about" aria-labelledby="about-title">
+      <div class="about-photo" id="about-photo"></div>
+      <div class="about-copy">
+        <p class="eyebrow">Despre</p>
+        <h2 id="about-title">Sunt <em>Mihai.</em></h2>
+        <p>Fotografiez oameni, lumini și scene mici pe care le întâlnesc după lăsarea întunericului. Când ies din oraș, caut aceeași lumină în cerul nopții.</p>
+        <p>Nocturne adună fotografiile la care mă întorc.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap site-footer" id="contact">
+    <a class="wordmark" href="#top" aria-label="Nocturne, înapoi sus"><span aria-hidden="true">✦</span> NOCTURNE</a>
+    <p>© 2026 Mihai</p>
+    <a class="text-link" href="#top">Înapoi sus</a>
+  </footer>
+
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-label">
+    <div class="viewer-shell" id="viewer-shell">
+      <header class="viewer-top">
+        <p class="wordmark" id="viewer-label"><span aria-hidden="true">✦</span> NOCTURNE<span class="sr-only"> — vizualizare fotografie</span></p>
+        <button type="button" class="icon-button close-button" id="viewer-close" aria-label="Închide fotografia" autofocus><span aria-hidden="true"></span></button>
+      </header>
+      <figure class="viewer-content">
+        <div class="viewer-stage" id="viewer-stage"></div>
+        <figcaption class="viewer-caption">
+          <span class="viewer-title" id="viewer-title"></span>
+          <span class="viewer-category" id="viewer-category"></span>
+        </figcaption>
+      </figure>
+      <div class="film-controls viewer-controls" id="viewer-controls" role="group" aria-label="Navighează printre fotografii">
+        <span class="film-count" id="viewer-count" aria-hidden="true"></span>
+        <button type="button" class="icon-button" id="viewer-prev" aria-label="Fotografia anterioară"><span class="chevron previous" aria-hidden="true"></span></button>
+        <button type="button" class="icon-button" id="viewer-next" aria-label="Fotografia următoare"><span class="chevron" aria-hidden="true"></span></button>
+      </div>
+      <span class="sr-only" id="viewer-status" role="status"></span>
+    </div>
+  </dialog>
+</body>
+</html>
