@@ -1,0 +1,166 @@
+:root {
+  --paper: #10100f;
+  --ink: #faf6ea;
+  --muted: #b6b3ab;
+  --line: #ffffff30;
+  --accent: #f0c585;
+  --serif: "Instrument Serif", "Times New Roman", serif;
+  --sans: "DM Sans", Arial, sans-serif;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --gutter: clamp(1.25rem, 4vw, 6rem);
+  color-scheme: dark;
+}
+body.diurne {
+  --paper: #f7f4ed;
+  --ink: #201f1b;
+  --muted: #666259;
+  --line: #26211838;
+  --accent: #8e4518;
+  color-scheme: light;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure, dialog { margin: 0 }
+body { font: 400 1rem/1.5 var(--sans); background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased }
+img, svg { display: block }
+img { max-width: 100%; height: auto }
+a { color: inherit; text-decoration: none }
+button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer }
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+[hidden] { display: none !important }
+.sr-only, .skip:not(:focus) {
+  position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px;
+  white-space: nowrap; padding: 0; border: 0;
+}
+.skip:focus { position: fixed; top: 8px; left: 8px; padding: .8rem 1rem; z-index: 20; background: var(--ink); color: var(--paper) }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+::selection { background: #d7be92; color: #141412 }
+html:has(dialog[open]) { overflow: hidden }
+.masthead, .colophon {
+  display: flex; align-items: center; padding-inline: var(--gutter); gap: 1.5rem;
+  font-size: .9rem; font-weight: 500; letter-spacing: -.015em;
+}
+.masthead { min-height: clamp(5rem, 7.8vw, 8rem); position: relative; z-index: 2 }
+.signature, .about-link, .masthead nav, .colophon a, .jump { display: inline-flex; align-items: center; min-height: 44px }
+.signature { gap: .55rem; font: 400 2.45rem/.95 var(--serif); letter-spacing: -.04em }
+.mark { width: 2.2rem; height: 2.2rem; transition: transform 1.2s var(--ease) }
+a:hover .mark { transform: rotate(90deg) }
+.masthead nav { gap: clamp(1.3rem, 2.6vw, 3rem); position: absolute; left: 50%; transform: translateX(-50%) }
+.masthead nav a { display: grid; align-items: center; min-height: 44px; position: relative; color: var(--muted) }
+.masthead nav a:hover, .masthead nav a[aria-current] { color: var(--ink) }
+.masthead nav a::after, .about-link::after {
+  content: ""; height: 1px; position: absolute; bottom: 6px; left: 0; width: 100%;
+  transform: scaleX(0); transform-origin: left; background: currentColor; transition: transform .42s var(--ease);
+}
+.masthead nav a:is(:hover, [aria-current])::after, .about-link:hover::after { transform: scaleX(1) }
+.about-link { margin-left: auto; gap: .55rem; position: relative }
+.about-link svg, .colophon .arrow { width: 1.1rem; height: 1.1rem }
+.about-link svg { transition: transform .35s var(--ease) }
+.about-link:hover svg { transform: translate(2px, -2px) }
+.mast-note { border-left: 1px solid #fff7; padding-left: 1.45rem; line-height: 1.55; font-size: .85rem; font-weight: 400 }
+#about:not(:target) { display: none }
+#about:target, .bio-modal {
+  position: fixed; inset: 0; width: min(91vw, 60rem); margin: auto; background: #f7f4ed; color: #201f1b;
+  max-height: 90dvh; padding: 0; border: none; overflow: auto; z-index: 5;
+}
+#about:target { height: fit-content; box-shadow: 0 0 0 100vmax #000c }
+.bio-modal::backdrop { background: #080706b8; backdrop-filter: blur(10px) }
+.bio { display: grid; grid-template-columns: 1fr 1.05fr }
+.bio img { width: 100%; height: 100%; object-fit: cover; object-position: 64% }
+.bio-copy { padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); align-self: center }
+.bio h2 { font: 400 clamp(3rem, 5.2vw, 5rem)/1 var(--serif); letter-spacing: -.04em }
+.bio p { margin-top: 1.3em; line-height: 1.65 }
+.dismiss { position: absolute; right: .8rem; top: .8rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f7f4ed }
+.intro {
+  display: grid; grid-template-columns: 40fr 60fr; align-items: center;
+  padding: clamp(1.8rem, 4vw, 6rem) var(--gutter) clamp(3rem, 6.4vw, 8rem);
+}
+.prologue { padding: 1rem 2rem 1rem 0 }
+.volume { display: flex; align-items: center; gap: 1rem; text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; color: var(--accent) }
+.volume .emblem { width: 3.25rem; height: 3.25rem; stroke-width: 2 }
+.intro h1, .next-volume strong {
+  font: 400 10.2vw/1 var(--serif); letter-spacing: -.045em; margin: .11em 0 .22em -.025em;
+}
+.prologue p { max-width: 36ch; font-size: clamp(1rem, 1.22vw, 1.4rem); line-height: 1.62; color: var(--muted); text-wrap: pretty }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem clamp(1.2rem, 2.4vw, 2.8rem); margin-top: clamp(1.2rem, 2.8vw, 3rem) }
+.jump, .show-reel { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 500 }
+.show-reel svg { width: 1rem; height: 1rem }
+.show-reel:hover, .jump:hover { color: var(--accent) }
+.jump .arrow { transform: rotate(90deg); height: 19px; transition: translate .4s var(--ease) }
+.jump:hover .arrow { translate: 0 4px }
+.plates { display: flex; align-items: center; gap: 1.25vw }
+.plates a { flex: 1; position: relative; overflow: hidden; cursor: zoom-in }
+.plates img { width: 100%; transition: transform 1s var(--ease) }
+.plates a:is(:hover,:focus-visible) img { transform: scale(1.037) }
+.plates span {
+  position: absolute; right: 1rem; bottom: 1rem; padding: .7rem; border-radius: 50%; background: #13121188;
+  color: #fff; opacity: 0; transform: translateY(8px); transition: .45s var(--ease);
+}
+.plates a:is(:hover,:focus-visible) span { opacity: 1; transform: none }
+.plates span svg { width: 18px; height: 18px }
+.diurne .plates a:first-child { margin-bottom: 5vw }
+.diurne .plates a + a { margin-top: 5vw }
+.next-volume {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
+  position: relative; isolation: isolate; min-height: clamp(18rem, 29vw, 36rem); margin-top: 6vw; color: #fffaf0; background: #191815;
+}
+.next-volume span { text-transform: uppercase; letter-spacing: .24em; font-size: .72rem; font-weight: 500 }
+.next-volume strong { display: flex; align-items: center; gap: .24em; margin: .12em 0 0; font-size: clamp(4.5rem, 9.5vw, 13rem) }
+.next-volume .arrow { width: .56em; height: .56em; stroke-width: 1; transition: translate .55s var(--ease) }
+.next-volume img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .53; transition: transform 1.1s var(--ease) }
+.next-volume:focus-visible { outline-offset: -5px }
+.next-volume:hover img { transform: scale(1.045) }
+.next-volume:hover .arrow { translate: .12em }
+.colophon { justify-content: space-between; padding-block: 1.8rem; font-size: .84rem }
+.colophon a { gap: .65rem }
+.colophon .mark { width: 1.7rem; height: 1.7rem }
+.colophon .arrow { transform: rotate(-90deg) }
+
+@media (max-width: 900px) {
+  .masthead, .colophon { gap: 1rem }
+  .intro { grid-template-columns: 43fr 57fr }
+  .prologue p { font-size: .94rem }
+  .volume .emblem { width: 2.65rem; height: 2.65rem }
+}
+@media (max-width: 760px) {
+  .masthead { min-height: 4.65rem; font-size: .84rem }
+  .signature { font-size: 2.05rem; gap: .4rem }
+  .signature .mark { width: 1.85rem; height: 1.85rem }
+  .about-link { gap: .35rem }
+  .mast-note { display: none }
+  .intro { grid-template-columns: 1fr; padding-top: 1.7rem; padding-bottom: 2rem; gap: 1.6rem }
+  .prologue { padding: 0 }
+  .prologue p { max-width: 40ch }
+  .intro h1 { font-size: clamp(5.4rem, 22vw, 8rem); margin-block: .06em .16em }
+  .volume { font-size: .65rem; gap: .7rem }
+  .actions { margin-top: .65rem }
+  .jump, .show-reel { font-size: .83rem; gap: .38rem }
+  .plates { gap: .65rem }
+  .colophon { font-size: .75rem; gap: .3rem; padding-block: 1.2rem }
+  .colophon a { gap: .25rem }
+  .colophon .mark { width: 1.3rem }
+  .bio { grid-template-columns: 1fr }
+  .bio img { max-height: 33svh; aspect-ratio: 1.65 }
+  .bio-copy { padding: 1.7rem 1.6rem 2rem }
+  .bio p { font-size: .93rem; margin-top: 1em }
+}
+@media (max-width: 515px) {
+  body:not(.home) .masthead { flex-wrap: wrap; padding-top: .9rem; row-gap: .35rem }
+  .masthead nav { order: 3; position: static; transform: none; width: 100%; border-bottom: 1px solid var(--line); gap: 1.8rem }
+  .masthead nav a::after { bottom: -1px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth }
+  .bio-modal[open] { animation: unfurl .48s var(--ease) }
+  @keyframes unfurl { from { opacity: 0; transform: translateY(16px) scale(.98) } }
+  @view-transition { navigation: auto }
+  .signature { view-transition-name: signature }
+  .nocturne :is(.plates a:first-child, .scene) { view-transition-name: night-frame }
+  .diurne :is(.plates a:first-child, .scene) { view-transition-name: day-frame }
+  .nocturne :is(.selection h2, .intro h1) { view-transition-name: night-name }
+  .diurne :is(.selection h2, .intro h1) { view-transition-name: day-name }
+  ::view-transition-group(*) { animation-duration: .68s; animation-timing-function: cubic-bezier(.65, 0, .18, 1) }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation: none !important }
+}
