@@ -138,6 +138,34 @@ const photos = [
     "ratio": "0.667",
     "title": "O linie pe apă",
     "alt": "Un disc luminos aproape de orizont se reflectă în valurile mici ale lacului."
+  },
+  {
+    "image": "DSCF2449",
+    "category": "passing",
+    "ratio": "0.8",
+    "title": "Fațade în soare",
+    "alt": "Lumina cade pe fațadele unor clădiri vechi, încadrate de ramuri pe un cer albastru."
+  },
+  {
+    "image": "DSCF2455",
+    "category": "passing",
+    "ratio": "0.8",
+    "title": "Dâră peste acoperișuri",
+    "alt": "O dâră de avion traversează cerul deasupra unei clădiri cu antenă pe acoperiș."
+  },
+  {
+    "image": "DSCF2441",
+    "category": "passing",
+    "ratio": "0.8",
+    "title": "Ceasul de la Arhive",
+    "alt": "Un ceas stradal în fața clădirii Arhivelor Statului, între copaci și peluză."
+  },
+  {
+    "image": "M31_camp",
+    "category": "astro",
+    "ratio": "1.422",
+    "title": "Andromeda (M31)",
+    "alt": "Galaxia Andromeda, cu nucleul luminos și benzi întunecate de praf, într-un câmp de stele."
   }
 ];
 
@@ -145,7 +173,8 @@ const categories = {
   "passing": "Stradă",
   "quiet": "Lumini",
   "water": "La mal",
-  "zebra": "ZebraHack"
+  "zebra": "ZebraHack",
+  "astro": "Astro"
 };
 
 const featured = [
