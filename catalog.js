@@ -143,30 +143,6 @@ const diurne = {
       "alt": "Un biciclist în contralumină pe malul lacului, într-un cadru alb-negru."
     },
     {
-      "image": "DSCF2102",
-      "category": "moments",
-      "width": 2200,
-      "ratio": "1.5",
-      "title": "În amfiteatru",
-      "alt": "Rânduri de participanți într-un amfiteatru cu pereți de cărămidă și luminatoare."
-    },
-    {
-      "image": "DSCF2020",
-      "category": "moments",
-      "width": 1467,
-      "ratio": "0.667",
-      "title": "Lumina din palmă",
-      "alt": "Un telefon luminează un chip în întuneric, lângă ferestrele cu storurile trase."
-    },
-    {
-      "image": "DSCF2024",
-      "category": "moments",
-      "width": 2200,
-      "ratio": "1.5",
-      "title": "Masa roșie",
-      "alt": "Într-o sală întunecată, lumina cade pe câteva foi și pe un participant în roșu."
-    },
-    {
       "image": "DSCF2449",
       "category": "architecture",
       "width": 1760,
