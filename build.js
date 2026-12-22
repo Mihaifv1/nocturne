@@ -2,6 +2,12 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const collections = require("./catalog");
+const baseURL = "https://mihaifv1.github.io/nocturne/";
+const previews = {
+  home: "Nocturne și Diurne, un pieton între faruri și o fațadă în soare, fotografiate de Mihai.",
+  nocturne: "Nocturne de Mihai. Un pieton traversează strada între farurile mașinilor.",
+  diurne: "Diurne de Mihai. O fațadă în soare și o dâră de avion deasupra acoperișurilor."
+};
 const entries = Object.entries(collections);
 const pairCount = collections.nocturne.covers.length;
 const two = n => String(n).padStart(2, "0");
@@ -54,6 +60,9 @@ function picture(photo, sizes, eager = false, decoration = false) {
 function documentPage(key, title, description, content) {
   const home = key === "home";
   const theme = key === "diurne" ? "#f7f4ed" : "#10100f";
+  const canonical = home ? baseURL : baseURL + key + ".html";
+  const preview = baseURL + "previews/" + key + ".jpg";
+  const pageTitle = escapeText(title) + " — Mihai · Jurnal fotografic";
   return `<!doctype html>
 <html lang="ro">
 <head>
@@ -61,14 +70,32 @@ function documentPage(key, title, description, content) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="${theme}">
   <meta name="description" content="${escapeText(description)}">
-  <title>${title} — Mihai · Jurnal fotografic</title>
+  <title>${pageTitle}</title>
+  <link rel="canonical" href="${canonical}">
+  <meta name="author" content="Mihai">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ro_RO">
+  <meta property="og:site_name" content="Mihai · Jurnal fotografic">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:title" content="${pageTitle}">
+  <meta property="og:description" content="${escapeText(description)}">
+  <meta property="og:image" content="${preview}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${escapeText(previews[key])}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${pageTitle}">
+  <meta name="twitter:description" content="${escapeText(description)}">
+  <meta name="twitter:image" content="${preview}">
+  <meta name="twitter:image:alt" content="${escapeText(previews[key])}">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./site.css">
-  ${home ? '<link rel="stylesheet" href="./covers.css">' : '<link rel="stylesheet" href="./portfolio.css?v=2">\n  <script defer src="./portfolio.js?v=2"></script>'}
-  <script defer src="./site.js"></script>
+  <link rel="stylesheet" href="./site.css?v=3">
+  ${home ? '<link rel="stylesheet" href="./covers.css?v=3">' : '<link rel="stylesheet" href="./portfolio.css?v=3">\n  <script defer src="./portfolio.js?v=3"></script>'}
+  <script defer src="./site.js?v=3"></script>
 </head>
 <body class="${key}" id="top">
   <a class="skip" href="#${home ? "portfolios" : "archive"}">${home ? "Alege un portofoliu" : "Sari la fotografii"}</a>
@@ -97,12 +124,12 @@ function documentPage(key, title, description, content) {
 
 function cover(key, set) {
   const photo = find(set, set.covers[0]);
-  const upcoming = set.covers.slice(1).map(id => {
+  const covers = set.covers.map(id => {
     const p = find(set, id);
     return { src: url(p), title: p.title };
   });
-  return `<a class="panel ${key}" href="./${key}.html" data-covers="${escapeText(JSON.stringify(upcoming))}" aria-labelledby="${key}-title" aria-describedby="${key}-description">
-      <div class="scene">${picture(photo, "(max-width: 700px) 100vw, max(50vw, 100vh)", true, true)}</div>
+  return `<a class="panel ${key}" href="./${key}.html" data-covers="${escapeText(JSON.stringify(covers))}" aria-labelledby="${key}-title" aria-describedby="${key}-description">
+      <div class="scene">${picture(photo, "(max-width: 700px) 100vw, max(50vw, 100svh)", true, true)}</div>
       <div class="selection">
         ${emblem(key)}
         <h2 id="${key}-title">${set.title}</h2>
@@ -114,7 +141,7 @@ function cover(key, set) {
 }
 
 function landing() {
-  return documentPage("home", "Nocturne &amp; Diurne", "Două portofolii fotografice de Mihai. Străzi după apus și astrofotografie în Nocturne, arhitectură și viață urbană în Diurne.", `<main id="portfolios">
+  return documentPage("home", "Nocturne & Diurne", "Două portofolii fotografice de Mihai. Străzi după apus și astrofotografie în Nocturne, arhitectură și viață urbană în Diurne.", `<main id="portfolios">
     <h1 class="sr-only">Alege un portofoliu fotografic</h1>
     ${entries.map(([key, set]) => cover(key, set)).join("\n    ")}
     <div class="pair-switch" role="group" aria-label="Perechi de coperte" hidden>
@@ -123,6 +150,7 @@ function landing() {
       <button aria-label="Coperțile următoare" type="button" class="next">${arrow}</button>
       <span class="sr-only" aria-live="polite"></span>
     </div>
+    <p class="cover-error" role="alert" hidden>Coperțile nu s-au încărcat. Încearcă din nou.</p>
   </main>`);
 }
 

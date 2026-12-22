@@ -35,18 +35,26 @@
   const panels = [...document.querySelectorAll(".panel")].map(panel => {
     const scene = panel.querySelector(".scene");
     const title = panel.querySelector(".scene-title");
-    const img = scene.querySelector("img");
-    const slides = [{ src: img.currentSrc || img.src, title: title.textContent }, ...JSON.parse(panel.dataset.covers)];
+    const slides = JSON.parse(panel.dataset.covers);
     if (matchMedia("(pointer: fine) and (hover: hover)").matches) {
-      panel.addEventListener("pointermove", event => {
+      const arrow = panel.querySelector(".enter");
+      let frame, x, y;
+      function drift() {
+        frame = 0;
         if (motion.matches) return;
         const bounds = panel.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - .5;
-        const y = (event.clientY - bounds.top) / bounds.height - .5;
-        panel.style.setProperty("--drift-x", -x * 2.8 + "%");
-        panel.style.setProperty("--drift-y", -y * 2.8 + "%");
-        panel.style.setProperty("--pull-x", x * 20 + "px");
-        panel.style.setProperty("--pull-y", y * 16 + "px");
+        const offsetX = (x - bounds.left) / bounds.width - .5;
+        const offsetY = (y - bounds.top) / bounds.height - .5;
+        scene.style.setProperty("--drift-x", -offsetX * 2.8 + "%");
+        scene.style.setProperty("--drift-y", -offsetY * 2.8 + "%");
+        arrow.style.setProperty("--pull-x", offsetX * 20 + "px");
+        arrow.style.setProperty("--pull-y", offsetY * 16 + "px");
+      }
+      panel.addEventListener("pointermove", event => {
+        if (motion.matches) return;
+        x = event.clientX;
+        y = event.clientY;
+        if (!frame) frame = requestAnimationFrame(drift);
       });
     }
     return { scene, title, slides };
@@ -55,10 +63,12 @@
   const count = panels[0].slides.length;
   controls.style.setProperty("--progress", 1 / count);
   const status = controls.querySelector("[aria-live]");
+  const error = document.querySelector(".cover-error");
   let index = 0;
   let target = 0;
   let request = 0;
   async function change(step) {
+    error.hidden = true;
     const ticket = ++request;
     target = (target + count + step) % count;
     if (target === index) return;
@@ -74,7 +84,7 @@
     } catch {
       if (request === ticket) {
         target = index;
-        status.textContent = "Coperțile nu s-au încărcat. Încearcă din nou.";
+        error.hidden = false;
       }
       return;
     }
@@ -90,9 +100,9 @@
         return;
       }
       const reveal = incoming.animate([
-        { clipPath: step > 0 ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)", scale: 1.08 },
-        { clipPath: "inset(0)", scale: 1 }
-      ], { duration: 840, easing: "cubic-bezier(.68,0,.12,1)" });
+        { opacity: 0, scale: 1.06, translate: step * 2 + "%" },
+        { opacity: 1, scale: 1 }
+      ], { duration: 720, easing: "cubic-bezier(.22,1,.36,1)" });
       reveal.onfinish = () => old.remove();
       title.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
     });

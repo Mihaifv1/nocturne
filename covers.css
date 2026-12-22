@@ -1,18 +1,23 @@
-body.home { background: #100e0b; color: #fffaf0 }
+body.home {
+  --veil: 23 19 13;
+  --photo-shadow: 0 1px 5px rgb(var(--veil) / .77), 0 0 16px rgb(var(--veil) / .36);
+  background: var(--night); color: var(--cream);
+}
 .home .masthead {
   position: absolute; inset: 0 0 auto; padding-top: .5rem;
-  text-shadow: 0 1px 14px #0005; pointer-events: none;
+  text-shadow: var(--photo-shadow); pointer-events: none;
 }
 .home .masthead a { pointer-events: auto }
 #portfolios {
+  container: diptych / inline-size;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); position: relative; isolation: isolate;
-  min-height: max(100vh, 34rem); min-height: max(100svh, 34rem); min-height: max(100dvh, 34rem);
-  --foot: clamp(2.75rem, 6.8vh, 5rem);
+  min-height: max(100svh, 34rem);
+  --foot: clamp(2.75rem, 6.8svh, 5rem);
 }
 .panel {
   position: relative; display: grid; place-items: center; overflow: hidden;
   text-align: center; isolation: isolate; background: #130f0a;
-  padding: 6rem 1rem; color: #fffaf0; outline-offset: -6px;
+  padding: 6rem min(1rem, 2vw); color: var(--cream); outline-offset: -6px;
 }
 .panel.diurne { background: #8c836d }
 .scene, .scene img, .panel::before, .scene::after {
@@ -23,47 +28,56 @@ body.home { background: #100e0b; color: #fffaf0 }
 .scene img[src$="M31_camp.jpg"] { object-position: 18% 50% }
 .diurne .scene img { object-position: 50% 50% }
 .scene::after {
-  content: ""; background: linear-gradient(180deg, #0c0b089e, #08080b30 23%, #0b090731 58%, #0b090711 74%, #090704ba);
+  /* Luminance falls off gradually around the header, title and lower controls. */
+  content: ""; background: linear-gradient(180deg,
+    rgb(var(--veil) / .72), rgb(var(--veil) / .63) 6%, rgb(var(--veil) / .32) 16%,
+    rgb(var(--veil) / .13) 25%, rgb(var(--veil) / .09) 32%, rgb(var(--veil) / .14) 48%,
+    rgb(var(--veil) / .23) 60%, rgb(var(--veil) / .12) 70%, rgb(var(--veil) / .1) 76%,
+    rgb(var(--veil) / .2) 82%, rgb(var(--veil) / .53) 92%, rgb(var(--veil) / .8));
 }
-.diurne .scene::after { background: linear-gradient(180deg, #10171b75, transparent 20%, #17151137 54%, transparent 76%, #100f0bc2) }
+.panel.nocturne { --veil: 13 11 8 }
 .panel::before {
-  content: ""; z-index: -1; opacity: .58; background: radial-gradient(ellipse at center, #0a080784 0%, transparent 68%); transition: opacity .65s;
+  content: ""; z-index: -1; opacity: .58; transition: opacity .65s;
+  background: radial-gradient(ellipse at center, rgb(var(--veil) / .64), rgb(var(--veil) / .5) 25%, rgb(var(--veil) / .13) 53%, transparent 72%);
 }
 .panel.diurne::before { opacity: .76 }
 .panel.nocturne::after {
   content: ""; position: absolute; inset: 0 0 0 auto; width: 1px; background: #fff6;
 }
-.selection { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -.5rem }
+.selection { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: -.5rem; min-width: 0 }
 .selection .emblem {
-  width: clamp(3.75rem, 5.3vw, 6.4rem); height: auto; filter: drop-shadow(0 1px 10px #0002);
+  width: clamp(3.75rem, 5.3vw, 6.4rem); height: auto; filter: drop-shadow(0 1px 8px rgb(var(--veil) / .43));
   margin-bottom: clamp(.85rem, 1.45vw, 2rem); stroke-width: 1.7;
 }
 .selection h2 {
-  font: 400 min(11vw, 22vh)/.96 var(--serif); letter-spacing: -.042em; margin: 0;
-  text-shadow: 0 .025em .18em #0003;
+  font: 400 min(11vw, 22svh)/.96 var(--serif); letter-spacing: -.042em; margin: 0;
+  text-shadow: 0 .025em .18em rgb(var(--veil) / .32);
 }
 .selection p {
-  margin: clamp(1.2rem, 1.85vw, 2.4rem) 0 0; font-size: clamp(.66rem, .79vw, 1rem);
-  text-transform: uppercase; letter-spacing: .18em; font-weight: 600; text-shadow: 0 1px 5px #000c, 0 0 12px #0009;
+  margin: clamp(1.2rem, 1.85vw, 2.4rem) 0 0; font-size: clamp(.75rem, .84vw, 1rem);
+  text-transform: uppercase; letter-spacing: .15em; font-weight: 650; text-shadow: var(--photo-shadow); text-wrap: balance;
 }
 .selection p span { padding: 0 .38em; font-size: 1.1em }
 .enter {
   width: clamp(3.45rem, 4.35vw, 5rem); aspect-ratio: 1; border-radius: 50%; border: 1px solid #fff9;
-  margin-top: clamp(2rem, 4.8vh, 4.5rem); display: grid; place-items: center;
-  background: #15110e43; backdrop-filter: blur(7px); transition: color .45s, background .45s, transform .55s var(--ease), translate .6s var(--ease);
+  margin-top: clamp(2rem, 4.8svh, 4.5rem); display: grid; place-items: center;
+  background: rgb(var(--veil) / .4); transition: color .45s, background .45s, transform .55s var(--ease), translate .6s var(--ease);
 }
 .enter .arrow { width: 45%; height: 45%; stroke-width: 1.2 }
 .scene-title {
   position: absolute; left: var(--gutter); bottom: var(--foot); transform: translateY(50%);
-  display: flex; align-items: center; gap: .85rem; font-size: clamp(.8rem, .97vw, 1.15rem); font-weight: 400;
-  line-height: 1.25; text-shadow: 0 1px 12px #0007;
+  font-size: clamp(.85rem, .97vw, 1.15rem); font-weight: 550;
+  line-height: 1.25; max-width: 28vw; text-align: left; text-shadow: var(--photo-shadow);
 }
-.diurne .scene-title { left: auto; right: var(--gutter); flex-direction: row-reverse }
-.scene-title::before { content: ""; width: 1.9rem; height: 1px; background: currentColor; opacity: .7 }
+.diurne .scene-title { left: auto; right: var(--gutter); text-align: right }
 .pair-switch {
   position: absolute; bottom: var(--foot); left: 50%; transform: translate(-50%, 50%); display: flex;
-  align-items: center; gap: 1rem; font-size: .77rem; letter-spacing: .09em; font-variant-numeric: tabular-nums;
-  text-shadow: 0 1px 5px #0004;
+  align-items: center; gap: min(1rem, 2.7vw); font-size: .82rem; letter-spacing: .06em; font-variant-numeric: tabular-nums slashed-zero;
+  font-weight: 600; text-shadow: var(--photo-shadow);
+}
+.cover-error {
+  position: absolute; bottom: calc(var(--foot) + 1.75rem); justify-self: center; max-width: 92%;
+  padding: .5rem 1rem; font-size: .875rem; font-weight: 600; background: var(--night); color: var(--cream);
 }
 .pair-switch button { display: grid; place-items: center; width: 44px; height: 44px }
 .pair-switch .arrow { width: 21px; height: 21px; stroke-width: 1.25; transition: translate .4s var(--ease) }
@@ -75,13 +89,14 @@ body.home { background: #100e0b; color: #fffaf0 }
   content: ""; display: block; position: relative; top: -.5px; background: currentColor;
   width: 100%; height: 2px; transform-origin: left; transform: scaleX(var(--progress, .25)); transition: transform .6s var(--ease);
 }
-.panel:focus-visible { outline: 3px solid #fffaf0; outline-offset: -6px }
-.panel:focus-visible .enter { background: #fffaf0; color: #171411 }
+.panel:focus-visible { outline: 3px solid var(--cream); outline-offset: -6px }
+.panel:focus-visible::before { box-shadow: inset 0 0 0 9px var(--shade); opacity: 1 }
+.panel:focus-visible .enter { background: var(--cream); color: var(--shade) }
 @media (hover: hover) and (pointer: fine) {
   .panel:hover .scene img { transform: scale(1.055); translate: var(--drift-x, 0) var(--drift-y, 0) }
-  .panel:hover::before { opacity: .53 }
+  .panel:hover:not(:focus-visible)::before { opacity: .54 }
   .panel:hover .enter { translate: var(--pull-x, 0) var(--pull-y, 0) }
-  .panel:hover .enter { background: #fffaf0; color: #171411; transform: scale(1.085) }
+  .panel:hover .enter { background: var(--cream); color: var(--shade); transform: scale(1.085) }
   .panel:hover .enter .arrow { animation: nudge .55s var(--ease) }
   .panel:hover .moon { transform: rotate(-12deg) }
   .panel:hover .sun { transform: rotate(33.75deg) }
@@ -89,10 +104,7 @@ body.home { background: #100e0b; color: #fffaf0 }
 }
 @keyframes nudge { 40% { transform: translateX(5px) } }
 @media (prefers-reduced-motion: no-preference) {
-  .selection > * { animation: arrive 1s var(--ease) backwards }
-  .selection h2 { animation-delay: .08s }
-  .selection p { animation-delay: .16s }
-  .enter { animation-delay: .23s }
+  .selection { animation: arrive .95s var(--ease) backwards }
   .scene img[fetchpriority] { animation: settle 1.7s var(--ease) }
   .moon .spark { animation: shimmer 3.8s ease-in-out infinite }
   @keyframes shimmer { 50% { opacity: .48 } }
@@ -100,8 +112,10 @@ body.home { background: #100e0b; color: #fffaf0 }
   @keyframes settle { from { scale: 1.065 } }
 }
 @media (max-width: 960px) {
-  .scene-title::before { display: none }
-  .selection p { letter-spacing: .12em; font-size: .61rem }
+  .selection p { letter-spacing: .09em; font-size: .72rem }
+}
+@container diptych (max-width: 34rem) {
+  .scene-title { display: none }
 }
 @media (max-width: 700px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
   #portfolios { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; min-height: max(100svh, 35rem); --foot: 2.25rem }
@@ -112,15 +126,15 @@ body.home { background: #100e0b; color: #fffaf0 }
   .selection { margin: 0 }
   .selection h2 { font-size: min(21vw, 11svh) }
   .selection .emblem { width: clamp(2.35rem, 6svh, 4.5rem); margin-bottom: 1svh; stroke-width: 2 }
-  .selection p { margin-top: 1.7svh; font-size: clamp(.55rem, 1.12svh, .8rem); letter-spacing: .15em }
+  .selection p { margin-top: 1.7svh; font-size: clamp(.7rem, 1.4svh, .85rem); letter-spacing: .1em }
   .enter { width: clamp(2.75rem, 5.6svh, 3.65rem); margin-top: 2.6svh }
   .scene-title { display: none }
   .scene img { object-position: 36% 55% }
-  .nocturne .scene::after { background: linear-gradient(180deg, #0806079c, #08080b27 28%, #120d0a6b 66%, #09070438) }
+  .nocturne .scene::after { background: linear-gradient(180deg, #0d0b08b5, #0d0b087a 15%, #0d0b083d 30%, #0d0b0842 47%, #0d0b088c 64%, #0d0b0875 71%, #0d0b0833 93%) }
   .diurne .scene img { object-position: center 44% }
   .home .masthead { padding-top: 0 }
-  .pair-switch { gap: .8rem }
-  .pair-track { width: 4.5rem }
+  .pair-switch { gap: min(.8rem, 3vw) }
+  .pair-track { width: min(4.5rem, 19vw) }
 }
 @media (max-height: 630px) and (orientation: portrait) {
   .home .masthead { min-height: 3.5rem }
@@ -137,7 +151,7 @@ body.home { background: #100e0b; color: #fffaf0 }
   .panel { padding: 3.4rem .3rem }
   .selection .emblem { width: 2.7rem; margin-bottom: .45rem }
   .selection h2 { font-size: min(10vw, 19svh) }
-  .selection p { margin-top: .85rem; font-size: clamp(.45rem, 1.15vw, .65rem); letter-spacing: .09em }
+  .selection p { margin-top: .85rem; font-size: clamp(.7rem, 1.35vw, .8rem); letter-spacing: .06em }
   .enter { width: 2.75rem; margin-top: 1rem }
   .scene-title { display: none }
 }

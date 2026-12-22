@@ -6,10 +6,9 @@
   const filterButtons = [...tools.querySelectorAll("[data-category]")];
   const viewButtons = [...tools.querySelectorAll("[data-view]")];
   const archiveCount = document.getElementById("archive-count");
-  const archive = document.getElementById("archive");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   const narrow = matchMedia("(max-width: 46rem)");
-  const ease = "cubic-bezier(.22, 1, .36, 1)";
+  const ease = getComputedStyle(document.documentElement).getPropertyValue("--ease").trim() || "ease-out";
   const order = (index) => String(index + 1).padStart(2, "0");
   const noteCount = (length) => length + (length === 1 ? " fotografie" : length >= 20 ? " de fotografii" : " fotografii");
   const photos = [...gallery.querySelectorAll(".gallery-card")].map((card) => ({
@@ -169,6 +168,7 @@
   let request = 0;
   let currentImage;
   let openingMotion;
+  let slideMotion;
   let opener;
   let closing = false;
   let playing = false;
@@ -184,12 +184,11 @@
     status.textContent = photo.title + ", fotografia " + (activeIndex + 1) + " din " + group.length;
   }
 
-  function makePoster(photo, previewUrl) {
-    const image = new Image();
+  function makePoster(photo, previewUrl, image = new Image()) {
     image.className = "viewer-image";
     image.alt = photo.image.alt;
     image.draggable = false;
-    image.src = previewUrl;
+    if (image.src !== previewUrl) image.src = previewUrl;
     image.style.setProperty("--photo-ratio", photo.ratio);
 
     if (image.src !== photo.url) {
@@ -211,6 +210,10 @@
   }
 
   function playback(enabled) {
+    if (playing && !enabled) {
+      request++;
+      requestedIndex = activeIndex;
+    }
     playing = enabled && group.length > 1;
     const label = playing ? "Pune prezentarea pe pauză" : "Pornește prezentarea";
     play.title = label;
@@ -250,6 +253,11 @@
 
   // The thumbnail and the enlarged frame move when a phone rotates.
   window.addEventListener("resize", () => openingMotion?.cancel());
+  motion.addEventListener("change", () => {
+    if (!motion.matches) return;
+    openingMotion?.cancel();
+    slideMotion?.cancel();
+  });
 
   async function stepViewer(direction, automatic = false) {
     if (closing || !viewer.open || group.length < 2) return;
@@ -261,26 +269,32 @@
     const preview = new Image();
     preview.src = photo.image.currentSrc || photo.image.src;
     const ready = await preview.decode().then(() => true, () => false);
-    if (closing || !viewer.open || request !== id || target === activeIndex) return;
+    const requestIsCurrent = () => !closing && viewer.open && request === id && (!automatic || playing);
+    if (!requestIsCurrent() || target === activeIndex) return;
+
+    // Let the stage fade as one layer, swapping pictures at the midpoint.
+    // Keep the stage partially visible throughout the swap.
+    if (allowsAnimation() && ready) {
+      openingMotion?.cancel();
+      slideMotion?.cancel();
+      const exit = stage.animate([{ opacity: 1 }, { opacity: .58 }], { duration: 130, fill: "forwards" });
+      slideMotion = exit;
+      await exit.finished.catch(() => {});
+      if (!requestIsCurrent()) {
+        exit.cancel();
+        return;
+      }
+    }
+
     activeIndex = target;
-    const old = currentImage;
-    currentImage = makePoster(photo, ready ? preview.src : photo.url);
-    const incoming = currentImage;
-    if (!allowsAnimation()) {
-      stage.replaceChildren(incoming);
-    } else {
-      old.getAnimations().forEach((animation) => animation.cancel());
-      stage.replaceChildren(old, incoming);
-      old.setAttribute("aria-hidden", "true");
-      old.animate([
-        { opacity: 1, transform: "translateX(0)" },
-        { opacity: 0, transform: "translateX(" + (-direction * 3) + "%)" }
-      ], { duration: 270, easing: ease, fill: "forwards" });
-      const entrance = incoming.animate([
-        { opacity: 0, transform: "translateX(" + (direction * 4) + "%) scale(1.015)" },
+    currentImage = makePoster(photo, ready ? preview.src : photo.url, preview);
+    stage.replaceChildren(currentImage);
+    slideMotion?.cancel();
+    if (allowsAnimation() && ready) {
+      slideMotion = stage.animate([
+        { opacity: .58, transform: "translateX(" + (direction * 1.15) + "%)" },
         { opacity: 1, transform: "none" }
-      ], { duration: 420, easing: ease });
-      entrance.finished.then(() => old.remove(), () => old.remove());
+      ], { duration: 300, easing: ease });
     }
     updateCaption(photo);
     scheduleSlide();
@@ -328,6 +342,8 @@
   viewer.addEventListener("close", () => {
     playback(false);
     openingMotion = null;
+    slideMotion?.cancel();
+    slideMotion = null;
     shell.getAnimations?.().forEach((animation) => animation.cancel());
     viewer.classList.remove("is-closing");
     document.documentElement.classList.remove("viewer-open");

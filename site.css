@@ -1,20 +1,25 @@
 :root {
-  --paper: #10100f;
-  --ink: #faf6ea;
-  --muted: #b6b3ab;
-  --line: #ffffff30;
-  --accent: #f0c585;
+  --night: #10100f;
+  --cream: #faf6ea;
+  --ivory: #f7f4ed;
+  --shade: #17130d;
+  --gold: #f0c585;
+  --paper: var(--night);
+  --ink: var(--cream);
+  --muted: color-mix(in srgb, var(--ink) 71%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 20%, transparent);
+  --accent: var(--gold);
   --serif: "Instrument Serif", "Times New Roman", serif;
   --sans: "DM Sans", Arial, sans-serif;
   --ease: cubic-bezier(.22, 1, .36, 1);
-  --gutter: clamp(1.25rem, 4vw, 6rem);
+  --gutter: clamp(min(1.25rem, 6vw), 4vw, 6rem);
   color-scheme: dark;
 }
 body.diurne {
-  --paper: #f7f4ed;
+  --paper: var(--ivory);
   --ink: #201f1b;
-  --muted: #666259;
-  --line: #26211838;
+  --muted: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 22%, transparent);
   --accent: #8e4518;
   color-scheme: light;
 }
@@ -25,6 +30,16 @@ img, svg { display: block }
 img { max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 button { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer }
+button, .masthead a, .jump, .colophon a { white-space: nowrap }
+code, pre, kbd, samp {
+  font-family: "Cascadia Code", Consolas, ui-monospace, monospace;
+  font-variant-numeric: slashed-zero;
+}
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+blockquote, q { hanging-punctuation: first last }
+@supports not (hanging-punctuation: first) {
+  blockquote[data-quoted] { text-indent: -.38em }
+}
 a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
 [hidden] { display: none !important }
 .sr-only, .skip:not(:focus) {
@@ -32,14 +47,24 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   white-space: nowrap; padding: 0; border: 0;
 }
 .skip:focus { position: fixed; top: 8px; left: 8px; padding: .8rem 1rem; z-index: 20; background: var(--ink); color: var(--paper) }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+.home .masthead a:focus-visible, .pair-switch button:focus-visible, .next-volume:focus-visible {
+  outline: 3px solid var(--cream); outline-offset: -3px; box-shadow: inset 0 0 0 5px var(--shade);
+}
+.dismiss:focus-visible { outline-color: var(--shade) }
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid Highlight !important }
+}
 ::selection { background: #d7be92; color: #141412 }
 html:has(dialog[open]) { overflow: hidden }
 .masthead, .colophon {
   display: flex; align-items: center; padding-inline: var(--gutter); gap: 1.5rem;
   font-size: .9rem; font-weight: 500; letter-spacing: -.015em;
 }
-.masthead { min-height: clamp(5rem, 7.8vw, 8rem); position: relative; z-index: 2 }
+.masthead {
+  min-height: clamp(5rem, 7.8vw, 8rem); position: relative; z-index: 2;
+  container: header / inline-size; flex-wrap: wrap; row-gap: .35rem;
+}
 .signature, .about-link, .masthead nav, .colophon a, .jump { display: inline-flex; align-items: center; min-height: 44px }
 .signature { gap: .55rem; font: 400 2.45rem/.95 var(--serif); letter-spacing: -.04em }
 .mark { width: 2.2rem; height: 2.2rem; transition: transform 1.2s var(--ease) }
@@ -52,37 +77,41 @@ a:hover .mark { transform: rotate(90deg) }
   transform: scaleX(0); transform-origin: left; background: currentColor; transition: transform .42s var(--ease);
 }
 .masthead nav a:is(:hover, [aria-current])::after, .about-link:hover::after { transform: scaleX(1) }
+.masthead nav a[aria-current]::after { background: var(--accent); height: 2px }
+.masthead nav a[aria-current] { font-weight: 650 }
 .about-link { margin-left: auto; gap: .55rem; position: relative }
 .about-link svg, .colophon .arrow { width: 1.1rem; height: 1.1rem }
 .about-link svg { transition: transform .35s var(--ease) }
 .about-link:hover svg { transform: translate(2px, -2px) }
-.mast-note { border-left: 1px solid #fff7; padding-left: 1.45rem; line-height: 1.55; font-size: .85rem; font-weight: 400 }
+.mast-note { border-left: 1px solid #faf6ea80; padding-left: 1.45rem; line-height: 1.55; font-size: .875rem; font-weight: 550 }
 #about:not(:target) { display: none }
 #about:target, .bio-modal {
-  position: fixed; inset: 0; width: min(91vw, 60rem); margin: auto; background: #f7f4ed; color: #201f1b;
-  max-height: 90dvh; padding: 0; border: none; overflow: auto; z-index: 5;
+  position: fixed; inset: 0; width: min(91vw, 60rem); margin: auto; background: var(--ivory); color: #201f1b;
+  max-height: 90svh; padding: 0; border: none; overflow: auto; z-index: 5;
+  box-shadow: 0 1.4rem 5rem #17130d4d;
 }
-#about:target { height: fit-content; box-shadow: 0 0 0 100vmax #000c }
-.bio-modal::backdrop { background: #080706b8; backdrop-filter: blur(10px) }
-.bio { display: grid; grid-template-columns: 1fr 1.05fr }
+#about:target { height: fit-content; box-shadow: 0 0 0 100vmax #17130dcc }
+.bio-modal::backdrop { background: #17130dbd; backdrop-filter: blur(8px) }
+.bio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); overflow-wrap: anywhere }
 .bio img { width: 100%; height: 100%; object-fit: cover; object-position: 64% }
 .bio-copy { padding: clamp(3rem, 6vw, 5rem) clamp(2rem, 5vw, 4rem); align-self: center }
 .bio h2 { font: 400 clamp(3rem, 5.2vw, 5rem)/1 var(--serif); letter-spacing: -.04em }
 .bio p { margin-top: 1.3em; line-height: 1.65 }
 .dismiss { position: absolute; right: .8rem; top: .8rem; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #f7f4ed }
 .intro {
-  display: grid; grid-template-columns: 40fr 60fr; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center;
   padding: clamp(1.8rem, 4vw, 6rem) var(--gutter) clamp(3rem, 6.4vw, 8rem);
 }
 .prologue { padding: 1rem 2rem 1rem 0 }
-.volume { display: flex; align-items: center; gap: 1rem; text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; color: var(--accent) }
+.volume { display: flex; align-items: center; gap: .75rem; text-transform: uppercase; letter-spacing: .18em; font-size: .8rem; font-weight: 650; color: var(--accent) }
 .volume .emblem { width: 3.25rem; height: 3.25rem; stroke-width: 2 }
 .intro h1, .next-volume strong {
   font: 400 10.2vw/1 var(--serif); letter-spacing: -.045em; margin: .11em 0 .22em -.025em;
 }
 .prologue p { max-width: 36ch; font-size: clamp(1rem, 1.22vw, 1.4rem); line-height: 1.62; color: var(--muted); text-wrap: pretty }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem clamp(1.2rem, 2.4vw, 2.8rem); margin-top: clamp(1.2rem, 2.8vw, 3rem) }
-.jump, .show-reel { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 500 }
+.jump, .show-reel { display: inline-flex; gap: .65rem; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 600 }
+.jump .arrow, .show-reel svg { color: var(--accent) }
 .show-reel svg { width: 1rem; height: 1rem }
 .show-reel:hover, .jump:hover { color: var(--accent) }
 .jump .arrow { transform: rotate(90deg); height: 19px; transition: translate .4s var(--ease) }
@@ -103,21 +132,21 @@ a:hover .mark { transform: rotate(90deg) }
   display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
   position: relative; isolation: isolate; min-height: clamp(18rem, 29vw, 36rem); margin-top: 6vw; color: #fffaf0; background: #191815;
 }
-.next-volume span { text-transform: uppercase; letter-spacing: .24em; font-size: .72rem; font-weight: 500 }
-.next-volume strong { display: flex; align-items: center; gap: .24em; margin: .12em 0 0; font-size: clamp(4.5rem, 9.5vw, 13rem) }
+.next-volume span { text-transform: uppercase; letter-spacing: .21em; font-size: .81rem; font-weight: 650 }
+.next-volume strong { display: flex; align-items: center; gap: .24em; margin: .12em 0 0; font-size: min(21vw, clamp(4.5rem, 9.5vw, 13rem)) }
 .next-volume .arrow { width: .56em; height: .56em; stroke-width: 1; transition: translate .55s var(--ease) }
 .next-volume img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: .53; transition: transform 1.1s var(--ease) }
 .next-volume:focus-visible { outline-offset: -5px }
 .next-volume:hover img { transform: scale(1.045) }
 .next-volume:hover .arrow { translate: .12em }
-.colophon { justify-content: space-between; padding-block: 1.8rem; font-size: .84rem }
+.colophon { justify-content: space-between; flex-wrap: wrap; padding-block: 1.8rem; font-size: .875rem }
 .colophon a { gap: .65rem }
 .colophon .mark { width: 1.7rem; height: 1.7rem }
 .colophon .arrow { transform: rotate(-90deg) }
 
 @media (max-width: 900px) {
   .masthead, .colophon { gap: 1rem }
-  .intro { grid-template-columns: 43fr 57fr }
+  .intro { grid-template-columns: minmax(0, 43fr) minmax(0, 57fr) }
   .prologue p { font-size: .94rem }
   .volume .emblem { width: 2.65rem; height: 2.65rem }
 }
@@ -127,26 +156,34 @@ a:hover .mark { transform: rotate(90deg) }
   .signature .mark { width: 1.85rem; height: 1.85rem }
   .about-link { gap: .35rem }
   .mast-note { display: none }
-  .intro { grid-template-columns: 1fr; padding-top: 1.7rem; padding-bottom: 2rem; gap: 1.6rem }
+  .intro { grid-template-columns: minmax(0, 1fr); padding-top: 1.7rem; padding-bottom: 2rem; gap: 1.6rem }
   .prologue { padding: 0 }
   .prologue p { max-width: 40ch }
-  .intro h1 { font-size: clamp(5.4rem, 22vw, 8rem); margin-block: .06em .16em }
-  .volume { font-size: .65rem; gap: .7rem }
+  .intro h1 { font-size: min(25vw, clamp(5.4rem, 22vw, 8rem)); margin-block: .06em .16em }
+  .volume { font-size: .75rem; gap: .7rem }
   .actions { margin-top: .65rem }
   .jump, .show-reel { font-size: .83rem; gap: .38rem }
   .plates { gap: .65rem }
   .colophon { font-size: .75rem; gap: .3rem; padding-block: 1.2rem }
   .colophon a { gap: .25rem }
   .colophon .mark { width: 1.3rem }
-  .bio { grid-template-columns: 1fr }
+  .bio { grid-template-columns: minmax(0, 1fr) }
   .bio img { max-height: 33svh; aspect-ratio: 1.65 }
-  .bio-copy { padding: 1.7rem 1.6rem 2rem }
+  .bio-copy { padding: 1.7rem min(1.6rem, 7vw) 2rem }
   .bio p { font-size: .93rem; margin-top: 1em }
 }
-@media (max-width: 515px) {
-  body:not(.home) .masthead { flex-wrap: wrap; padding-top: .9rem; row-gap: .35rem }
-  .masthead nav { order: 3; position: static; transform: none; width: 100%; border-bottom: 1px solid var(--line); gap: 1.8rem }
+@container header (max-width: 30rem) {
+  .masthead nav { order: 3; position: static; transform: none; width: 100%; border-bottom: 1px solid var(--line); gap: min(1.8rem, 6vw); flex-wrap: wrap }
   .masthead nav a::after { bottom: -1px }
+  .mast-note { display: none }
+}
+@media (max-width: 32.5em) {
+  body:not(.home) .masthead { padding-top: .9rem }
+  .masthead { column-gap: .4rem; font-size: min(.875rem, 5.2vw) }
+  .signature { font-size: min(2.05rem, 11vw); gap: min(.4rem, 2vw) }
+  .signature .mark { width: .9em; height: .9em }
+  .about-link svg { width: 1.15em; height: 1.15em }
+  .jump, .show-reel { font-size: min(.875rem, 6vw) }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
