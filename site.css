@@ -126,8 +126,6 @@ a:hover .mark { transform: rotate(90deg) }
 }
 .plates a:is(:hover,:focus-visible) span { opacity: 1; transform: none }
 .plates span svg { width: 18px; height: 18px }
-.diurne .plates a:first-child { margin-bottom: 5vw }
-.diurne .plates a + a { margin-top: 5vw }
 .next-volume {
   display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden;
   position: relative; isolation: isolate; min-height: clamp(18rem, 29vw, 36rem); margin-top: 6vw; color: #fffaf0; background: #191815;
@@ -192,9 +190,8 @@ a:hover .mark { transform: rotate(90deg) }
   @view-transition { navigation: auto }
   .signature { view-transition-name: signature }
   .nocturne :is(.plates a:first-child, .scene) { view-transition-name: night-frame }
-  .diurne :is(.plates a:first-child, .scene) { view-transition-name: day-frame }
+  .diurne :is(.facade, .scene) { view-transition-name: day-frame }
   .nocturne :is(.selection h2, .intro h1) { view-transition-name: night-name }
-  .diurne :is(.selection h2, .intro h1) { view-transition-name: day-name }
   ::view-transition-group(*) { animation-duration: .68s; animation-timing-function: cubic-bezier(.65, 0, .18, 1) }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s }
 }

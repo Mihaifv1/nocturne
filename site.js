@@ -63,6 +63,25 @@
   const count = panels[0].slides.length;
   controls.style.setProperty("--progress", 1 / count);
   const status = controls.querySelector("[aria-live]");
+  const counter = controls.querySelector(".pair-number");
+  function showNumber(value, direction) {
+    const previous = counter.textContent.slice(-2);
+    const label = String(value).padStart(2, "0");
+    if (motion.matches || !counter.animate) {
+      counter.textContent = label;
+      return;
+    }
+    const old = document.createElement("span");
+    const next = document.createElement("span");
+    old.textContent = previous;
+    old.setAttribute("aria-hidden", "true");
+    next.textContent = label;
+    counter.replaceChildren(old, next);
+    const timing = { duration: 260, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" };
+    old.animate([{ transform: "none" }, { transform: "translateY(" + -direction * 100 + "%)" }], timing);
+    next.animate([{ transform: "translateY(" + direction * 100 + "%)" }, { transform: "none" }], timing)
+      .onfinish = () => old.remove();
+  }
   const error = document.querySelector(".cover-error");
   let index = 0;
   let target = 0;
@@ -106,7 +125,7 @@
       reveal.onfinish = () => old.remove();
       title.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700 });
     });
-    controls.querySelector(".pair-number").textContent = String(index + 1).padStart(2, "0");
+    showNumber(index + 1, step);
     controls.style.setProperty("--progress", (index + 1) / count);
     status.textContent = "Perechea " + (index + 1) + " din " + count + ". " + panels.map(p => p.title.textContent).join(". ");
   }

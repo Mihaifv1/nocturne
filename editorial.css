@@ -1,0 +1,138 @@
+/* The ink and sky tones are sampled from Fațade în soare. */
+body.diurne {
+  --ink: #293334;
+  --accent: #39586b;
+  --muted: color-mix(in srgb, var(--ink) 76%, var(--paper));
+  --line: color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.edition { margin: 0 var(--gutter) 4vw; container: edition / inline-size }
+.spread {
+  --spine: 37cqw;
+  --top: 6cqw;
+  --title: 25cqw;
+  --photo-top: 8.15cqw;
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: var(--spine) minmax(0, 1fr);
+  grid-template-rows: 29cqw auto;
+  min-height: 51cqw;
+  border-top: 1px solid var(--ink);
+}
+.folio {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 1.05em;
+  margin: 1.35cqw 3.2cqw 0 0;
+  font-size: clamp(.74rem, .98cqw, 1.1rem);
+  font-weight: 650;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.folio i { flex: 1; background: var(--line); height: 1px }
+.folio svg { width: clamp(32px, 3.8cqw, 74px); height: auto; stroke-width: 2.2 }
+.display {
+  position: absolute;
+  top: var(--top);
+  left: -.035em;
+  margin: 0;
+  font: 400 var(--title)/1 var(--serif);
+  letter-spacing: -.035em;
+  -webkit-text-stroke: .011em;
+  pointer-events: none;
+}
+.facade {
+  grid-area: 1 / 2 / 3;
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--photo-top);
+  background: #3d5c70;
+  cursor: zoom-in;
+}
+.facade img { width: 100%; height: auto; position: absolute; top: 0 }
+.facade { max-height: 78.75cqw }
+/* Match the 4:5 image plane, independent of how much of the bottom is visible. */
+.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 4/5;
+  color: var(--cream);
+  clip-path: polygon(0 0,100% 0,100% 48%,97% 40%,87% 30.7%,80% 31.5%,72.5% 24.5%,65% 24%,62% 20%,58.5% 20.25%,57% 18.6%,43% 20.3%,37.5% 16%,14% 20%,14% 25%,6% 26.5%,6% 33%,2% 34%,2% 42%,0 42%);
+}
+.sky .display {
+  left: calc(-1 * var(--spine) - .035em);
+  top: calc(var(--top) - var(--photo-top));
+}
+.facade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #293334 0 .55px, transparent .9px) 0 0 / 3px 3px;
+  opacity: .085;
+}
+.proof {
+  position: absolute;
+  right: 3cqw;
+  bottom: 2.5cqw;
+  width: 14.5cqw;
+  padding: .62cqw;
+  background: var(--paper);
+  transform: rotate(4deg);
+  box-shadow: 0 .3cqw .8cqw #191f202b, 0 1.1cqw 2.4cqw #1d272947;
+  cursor: zoom-in;
+  transition: transform .6s var(--ease);
+}
+.proof img { width: 100% }
+.proof span {
+  position: absolute;
+  top: .62cqw;
+  right: .62cqw;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  width: 2.3cqw;
+  aspect-ratio: 1;
+}
+.proof svg { width: 65%; height: 65% }
+.proof:is(:hover, :focus-visible) { transform: rotate(0) scale(1.055) }
+.edition a:focus-visible { outline: 3px solid var(--cream); outline-offset: 2px; box-shadow: 0 0 0 7px var(--ink) }
+.foreword { grid-area: 2 / 1; padding: 2cqw 4cqw 1cqw 0; align-self: end; min-width: 0 }
+.foreword p {
+  font: 400 clamp(1.6rem, 2.52cqw, 3.6rem)/1.16 var(--serif);
+  max-width: 26ch;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.foreword .actions { margin-top: 2cqw; column-gap: 1.6cqw }
+.diurne .gallery-title { letter-spacing: -.02em }
+.diurne .gallery-card .index-number { color: var(--accent) }
+@media (prefers-reduced-motion: no-preference) {
+  .edition .display { animation: print-in .86s var(--ease) both }
+  .proof { animation: lay-down .85s .16s var(--ease) backwards }
+  @keyframes print-in { from { translate: 0 8%; clip-path: inset(0 0 100%) } to { translate: 0; clip-path: inset(0) } }
+  @keyframes lay-down { from { opacity: 0; translate: 0 14%; rotate: -8deg } }
+}
+@container edition (max-width: 44rem) {
+  .spread {
+    --spine: 0cqw;
+    --title: 27cqw;
+    --top: 1cqw;
+    --photo-top: 0cqw;
+    grid-template-columns: minmax(0,1fr);
+    grid-template-rows: auto 96cqw auto;
+    margin-bottom: 2rem;
+  }
+  .spread h1 { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); animation: none }
+  .folio { margin: .6rem 0; font-size: min(.77rem, 3.4cqw); gap: .75em; flex-wrap: wrap }
+  .facade { grid-area: 2 / 1; max-height: none }
+  .sky .display { left: 50%; transform: translateX(-51%) }
+  .proof { grid-area: 2 / 1 / 3 / 2; width: 24cqw; padding: 1.1cqw; right: 4cqw; bottom: 4cqw }
+  .proof span { width: 5cqw; top: 1.1cqw; right: 1.1cqw }
+  .foreword { grid-area: 3 / 1; padding: 1.5rem 0 0 }
+  .foreword p { max-width: 37ch; font-size: clamp(1.6rem, 6.8cqw, 2.2rem) }
+  .foreword .actions { margin-top: .9rem; column-gap: 1.3rem }
+}

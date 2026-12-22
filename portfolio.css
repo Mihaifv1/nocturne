@@ -261,7 +261,7 @@ html.viewer-open { overflow: hidden; }
 
 .viewer::backdrop { background: var(--night); }
 .viewer[open]::backdrop { animation: viewer-backdrop-in .28s ease both; }
-.viewer.is-closing::backdrop { animation: viewer-backdrop-in .17s ease reverse both; }
+.viewer.is-closing::backdrop { animation: viewer-backdrop-in .2s ease reverse both; }
 
 @keyframes viewer-backdrop-in {
   from { opacity: 0; }
@@ -302,10 +302,62 @@ html.viewer-open { overflow: hidden; }
 }
 
 #viewer-play { margin-left: auto; }
-#viewer-play svg { width: 1.15rem; height: 1.15rem; }
-#viewer-play.playing .play, #viewer-play:not(.playing) .pause { display: none; }
+#viewer-play svg {
+  grid-area: 1 / 1;
+  width: 1.15rem;
+  height: 1.15rem;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  transition: opacity .16s ease, transform .2s var(--ease), filter .16s ease;
+}
+#viewer-play.playing .play, #viewer-play:not(.playing) .pause {
+  opacity: 0;
+  transform: scale(.72);
+  filter: blur(2px);
+}
 #viewer-play.playing { background: var(--gold); color: var(--night); border-color: var(--gold); }
 #viewer-label .emblem { flex: none; width: clamp(24px, 7vw, 32px); height: auto; stroke-width: 2.7; }
+
+.viewer-timeline {
+  position: absolute;
+  right: 0;
+  left: 0;
+  bottom: 0;
+  display: block;
+  height: 2px;
+  background: color-mix(in srgb, var(--gold) 20%, var(--night));
+  pointer-events: none;
+}
+
+.viewer-timeline > span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.viewer-notice {
+  position: absolute;
+  z-index: 1;
+  bottom: 24%;
+  left: 50%;
+  width: max-content;
+  max-width: min(calc(100% - 2 * var(--viewer-gutter)), 24rem);
+  margin: 0;
+  padding: .6em .9em;
+  border: 1px solid var(--viewer-border);
+  border-radius: .2rem;
+  background: var(--shade);
+  box-shadow: 0 .25rem .7rem color-mix(in srgb, var(--shade) 65%, transparent);
+  color: var(--cream);
+  font-size: .85rem;
+  line-height: 1.35;
+  text-wrap: pretty;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
 
 .viewer .icon-button {
   color: var(--cream);
@@ -319,7 +371,7 @@ html.viewer-open { overflow: hidden; }
   padding: 0;
   cursor: pointer;
   flex: none;
-  transition: background-color .2s ease, border-color .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, color .16s ease;
 }
 
 .viewer .icon-button:hover {

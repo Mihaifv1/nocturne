@@ -93,9 +93,9 @@ function documentPage(key, title, description, content) {
   <link rel="preload" href="./fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./site.css?v=3">
-  ${home ? '<link rel="stylesheet" href="./covers.css?v=3">' : '<link rel="stylesheet" href="./portfolio.css?v=3">\n  <script defer src="./portfolio.js?v=3"></script>'}
-  <script defer src="./site.js?v=3"></script>
+  <link rel="stylesheet" href="./site.css?v=4">
+  ${home ? '<link rel="stylesheet" href="./covers.css?v=4">' : '<link rel="stylesheet" href="./portfolio.css?v=4">\n  <script defer src="./portfolio.js?v=4"></script>'}
+  ${key === "diurne" ? '<link rel="stylesheet" href="./editorial.css">\n  ' : ""}<script defer src="./site.js?v=4"></script>
 </head>
 <body class="${key}" id="top">
   <a class="skip" href="#${home ? "portfolios" : "archive"}">${home ? "Alege un portofoliu" : "Sari la fotografii"}</a>
@@ -162,20 +162,48 @@ function card(photo, index, set) {
       </a>`;
 }
 
-function intro(key, set) {
-  const lead = set.covers.slice(0, key === "diurne" ? 2 : 1).map(id => find(set, id));
-  return `<section class="intro" aria-labelledby="collection-title">
-      <div class="prologue">
-        <div class="volume">${emblem(key)} <span>Vol. ${key === "nocturne" ? "I" : "II"}</span></div>
-        <h1 id="collection-title">${set.title}</h1>
-        <p>${set.description}</p>
-        <div class="actions">
+function actions() {
+  return `<div class="actions">
           <a class="jump" href="#archive">${arrow} Vezi fotografiile</a>
           <button type="button" class="show-reel" hidden>${play} Prezentare</button>
+        </div>`;
+}
+
+function dayCover(set) {
+  const facade = find(set, "DSCF2449");
+  const print = find(set, "DSCF2455");
+  return `<section class="edition" aria-labelledby="collection-title">
+      <div class="spread">
+        <div class="folio">${emblem("diurne")} <span>Vol. II</span><i></i><span>${two(set.photos.length)} fotografii</span></div>
+        <h1 class="display" id="collection-title">${set.title}</h1>
+        <a class="facade" data-view-photo href="${url(facade)}" aria-label="Mărește fotografia ${facade.title}">
+          ${picture(facade, "(max-width: 760px) 100vw, 62vw", true)}
+          <span class="sky" aria-hidden="true"><span class="display">${set.title}</span></span>
+        </a>
+        <a class="proof" data-view-photo href="${url(print)}" aria-label="Mărește fotografia ${print.title}">
+          ${picture(print, "(max-width: 760px) 24vw, 15vw", true)}
+          <span>${diagonal}</span>
+        </a>
+        <div class="foreword">
+          <p>${set.description}</p>
+          ${actions()}
         </div>
       </div>
+    </section>`;
+}
+
+function intro(key, set) {
+  if (key === "diurne") return dayCover(set);
+  const lead = find(set, set.covers[0]);
+  return `<section class="intro" aria-labelledby="collection-title">
+      <div class="prologue">
+        <div class="volume">${emblem(key)} <span>Vol. I</span></div>
+        <h1 id="collection-title">${set.title}</h1>
+        <p>${set.description}</p>
+        ${actions()}
+      </div>
       <div class="plates">
-        ${lead.map(p => `<a data-view-photo href="${url(p)}" aria-label="Mărește fotografia ${escapeText(p.title)}">${picture(p, key === "nocturne" ? "(max-width: 760px) 94vw, 57vw" : "(max-width: 760px) 46vw, 28vw", true)}<span>${diagonal}</span></a>`).join("\n        ")}
+        <a data-view-photo href="${url(lead)}" aria-label="Mărește fotografia ${escapeText(lead.title)}">${picture(lead, "(max-width: 760px) 94vw, 57vw", true)}<span>${diagonal}</span></a>
       </div>
     </section>`;
 }

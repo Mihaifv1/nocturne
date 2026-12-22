@@ -53,6 +53,9 @@ body.home {
   font: 400 min(11vw, 22svh)/.96 var(--serif); letter-spacing: -.042em; margin: 0;
   text-shadow: 0 .025em .18em rgb(var(--veil) / .32);
 }
+.diurne .selection h2 { -webkit-text-stroke: .011em; letter-spacing: -.035em }
+.pair-number { display: grid; overflow: hidden }
+.pair-number > span { grid-area: 1 / 1 }
 .selection p {
   margin: clamp(1.2rem, 1.85vw, 2.4rem) 0 0; font-size: clamp(.75rem, .84vw, 1rem);
   text-transform: uppercase; letter-spacing: .15em; font-weight: 650; text-shadow: var(--photo-shadow); text-wrap: balance;

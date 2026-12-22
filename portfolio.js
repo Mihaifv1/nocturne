@@ -114,6 +114,15 @@
     renderGallery();
   }
 
+  function confirmSelection(button) {
+    if (motion.matches || typeof button.animate !== "function") return;
+    button.animate([
+      { transform: "scale(1)" },
+      { transform: "scale(.96)", offset: .35 },
+      { transform: "scale(1)" }
+    ], { duration: 190, easing: ease });
+  }
+
   for (const button of filterButtons) {
     const category = button.dataset.category;
     const count = category === "all" ? photos.length : photos.filter((photo) => photo.category === category).length;
@@ -127,7 +136,9 @@
     label.setAttribute("aria-hidden", "true");
     button.append(label);
     button.addEventListener("click", () => {
-      if (filter !== category) setFilter(category);
+      if (filter === category) return;
+      setFilter(category);
+      confirmSelection(button);
     });
   }
 
@@ -139,6 +150,7 @@
         control.setAttribute("aria-pressed", String(control === button));
       }
       renderGallery();
+      confirmSelection(button);
     });
   }
 
@@ -162,17 +174,37 @@
   const play = document.getElementById("viewer-play");
   const presentation = document.querySelector(".show-reel");
 
+  const timeline = document.createElement("span");
+  const timelineFill = document.createElement("span");
+  timeline.className = "viewer-timeline";
+  timeline.setAttribute("aria-hidden", "true");
+  timeline.hidden = true;
+  timeline.append(timelineFill);
+  viewer.querySelector(".viewer-top").append(timeline);
+
+  const notice = document.createElement("p");
+  notice.className = "viewer-notice";
+  notice.setAttribute("role", "status");
+  notice.hidden = true;
+  shell.append(notice);
+
   let group = [];
   let activeIndex = 0;
   let requestedIndex = 0;
   let request = 0;
   let currentImage;
   let openingMotion;
+  let returnMotion;
   let slideMotion;
+  let progressMotion;
   let opener;
+  let sourceImage;
+  let sourcePhoto;
+  let sourceScroll;
   let closing = false;
   let playing = false;
   let timer;
+  const frameDuration = 5000;
 
   const allowsAnimation = () => !motion.matches && typeof stage.animate === "function";
   const plainClick = (event) => event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
@@ -206,13 +238,23 @@
   // Only start on request. Give each frame its full time after decoding.
   function scheduleSlide() {
     clearTimeout(timer);
-    if (playing && viewer.open) timer = setTimeout(() => stepViewer(1, true), 5000);
+    progressMotion?.cancel();
+    const advancing = playing && viewer.open;
+    timeline.hidden = !advancing || !allowsAnimation();
+    if (!timeline.hidden) {
+      progressMotion = timelineFill.animate([
+        { transform: "scaleX(0)" },
+        { transform: "scaleX(1)" }
+      ], { duration: frameDuration, fill: "forwards" });
+    }
+    if (advancing) timer = setTimeout(() => stepViewer(1, true), frameDuration);
   }
 
   function playback(enabled) {
     if (playing && !enabled) {
       request++;
       requestedIndex = activeIndex;
+      notice.hidden = true;
     }
     playing = enabled && group.length > 1;
     const label = playing ? "Pune prezentarea pe pauză" : "Pornește prezentarea";
@@ -222,14 +264,25 @@
     scheduleSlide();
   }
 
+  function frameTransform(destination, source) {
+    const scale = Math.min(source.width / destination.width, source.height / destination.height);
+    const x = source.left + (source.width - destination.width) / 2 - destination.left;
+    const y = source.top + (source.height - destination.height) / 2 - destination.top;
+    return "translate(" + x + "px, " + y + "px) scale(" + scale + ")";
+  }
+
   function openViewer(event, selection, index, thumbnail, autoplay = false) {
     if (!plainClick(event) || viewer.open || closing || !thumbnail || index < 0) return;
     event.preventDefault();
     opener = event.currentTarget;
+    sourceScroll = { left: window.scrollX, top: window.scrollY, behavior: "instant" };
     group = selection;
     activeIndex = requestedIndex = index;
     const photo = group[index];
-    const origin = thumbnail.getBoundingClientRect();
+    // The editorial cover crops the photograph, so use its visible frame.
+    sourceImage = autoplay ? null : thumbnail.closest(".facade") || thumbnail;
+    sourcePhoto = photo;
+    const origin = sourceImage?.getBoundingClientRect();
     currentImage = makePoster(photo, thumbnail.currentSrc || photo.image.src);
     stage.replaceChildren(currentImage);
     controls.hidden = group.length < 2;
@@ -241,22 +294,27 @@
 
     if (autoplay || !allowsAnimation()) return;
     const destination = currentImage.getBoundingClientRect();
-    if (!origin.width || !origin.height || !destination.width || !destination.height) return;
-    const scale = Math.min(origin.width / destination.width, origin.height / destination.height);
-    const x = origin.left + (origin.width - destination.width) / 2 - destination.left;
-    const y = origin.top + (origin.height - destination.height) / 2 - destination.top;
+    if (!origin?.width || !origin.height || !destination.width || !destination.height) return;
     openingMotion = currentImage.animate([
-      { opacity: .7, transform: "translate(" + x + "px, " + y + "px) scale(" + scale + ")" },
+      { opacity: .85, transform: frameTransform(destination, origin) },
       { opacity: 1, transform: "none" }
-    ], { duration: 500, easing: ease });
+    ], { duration: 360, easing: ease });
   }
 
   // The thumbnail and the enlarged frame move when a phone rotates.
-  window.addEventListener("resize", () => openingMotion?.cancel());
-  motion.addEventListener("change", () => {
-    if (!motion.matches) return;
+  window.addEventListener("resize", () => {
     openingMotion?.cancel();
-    slideMotion?.cancel();
+    returnMotion?.cancel();
+  });
+  motion.addEventListener("change", () => {
+    if (motion.matches) {
+      openingMotion?.cancel();
+      returnMotion?.cancel();
+      slideMotion?.cancel();
+      shell.getAnimations?.().forEach(animation => animation.cancel());
+      progressMotion?.cancel();
+      timeline.hidden = true;
+    }
   });
 
   async function stepViewer(direction, automatic = false) {
@@ -265,19 +323,40 @@
     requestedIndex = (requestedIndex + direction + group.length) % group.length;
     const target = requestedIndex;
     const id = ++request;
+    notice.hidden = true;
+    if (target === activeIndex) return;
+
     const photo = group[target];
+    const requestIsCurrent = () => !closing && viewer.open && request === id && (!automatic || playing);
+    const loading = setTimeout(() => {
+      if (!requestIsCurrent()) return;
+      notice.textContent = "Se încarcă fotografia…";
+      notice.hidden = false;
+    }, 250);
     const preview = new Image();
     preview.src = photo.image.currentSrc || photo.image.src;
-    const ready = await preview.decode().then(() => true, () => false);
-    const requestIsCurrent = () => !closing && viewer.open && request === id && (!automatic || playing);
-    if (!requestIsCurrent() || target === activeIndex) return;
+    let ready = await preview.decode().then(() => true, () => false);
+    if (!ready && requestIsCurrent() && preview.src !== photo.url) {
+      preview.src = photo.url;
+      ready = await preview.decode().then(() => true, () => false);
+    }
+    clearTimeout(loading);
+    if (!requestIsCurrent()) return;
+    if (!ready) {
+      playback(false);
+      requestedIndex = activeIndex;
+      notice.textContent = "Fotografia nu s-a încărcat. Încearcă din nou sau mergi în cealaltă direcție.";
+      notice.hidden = false;
+      return;
+    }
+    notice.hidden = true;
 
     // Let the stage fade as one layer, swapping pictures at the midpoint.
     // Keep the stage partially visible throughout the swap.
-    if (allowsAnimation() && ready) {
+    if (allowsAnimation()) {
       openingMotion?.cancel();
       slideMotion?.cancel();
-      const exit = stage.animate([{ opacity: 1 }, { opacity: .58 }], { duration: 130, fill: "forwards" });
+      const exit = stage.animate([{ opacity: 1 }, { opacity: .68 }], { duration: 90, fill: "forwards" });
       slideMotion = exit;
       await exit.finished.catch(() => {});
       if (!requestIsCurrent()) {
@@ -287,31 +366,51 @@
     }
 
     activeIndex = target;
-    currentImage = makePoster(photo, ready ? preview.src : photo.url, preview);
+    currentImage = makePoster(photo, preview.src, preview);
     stage.replaceChildren(currentImage);
     slideMotion?.cancel();
-    if (allowsAnimation() && ready) {
+    if (allowsAnimation()) {
       slideMotion = stage.animate([
-        { opacity: .58, transform: "translateX(" + (direction * 1.15) + "%)" },
+        { opacity: .68, transform: "translateX(" + (direction * 1.15) + "%)" },
         { opacity: 1, transform: "none" }
-      ], { duration: 300, easing: ease });
+      ], { duration: 220, easing: ease });
     }
     updateCaption(photo);
     scheduleSlide();
   }
 
-  function closeViewer() {
+  async function closeViewer() {
     if (!viewer.open || closing) return;
     closing = true;
     playback(false);
     request++;
+    notice.hidden = true;
     if (!allowsAnimation()) {
       viewer.close();
       return;
     }
     viewer.classList.add("is-closing");
-    const animation = shell.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 170, fill: "forwards" });
-    animation.finished.then(() => viewer.close(), () => viewer.close());
+    const currentBounds = currentImage.getBoundingClientRect();
+    openingMotion?.cancel();
+    slideMotion?.cancel();
+    const rest = currentImage.getBoundingClientRect();
+    const source = sourcePhoto === group[activeIndex] && sourceImage?.getBoundingClientRect();
+    const canReturn = source && source.width && source.height && rest.width && rest.height &&
+      source.top >= 0 && source.left >= 0 && source.bottom <= viewer.clientHeight && source.right <= viewer.clientWidth;
+    const duration = canReturn ? 270 : 170;
+    const fade = shell.animate([
+      { opacity: 1 },
+      { opacity: canReturn ? .75 : 0, offset: .72 },
+      { opacity: 0 }
+    ], { duration, fill: "forwards" });
+    if (canReturn) {
+      returnMotion = currentImage.animate([
+        { transform: frameTransform(rest, currentBounds) },
+        { transform: frameTransform(rest, source) }
+      ], { duration, easing: ease, fill: "forwards" });
+    }
+    await fade.finished.catch(() => {});
+    viewer.close();
   }
 
   for (const photo of photos) {
@@ -342,6 +441,8 @@
   viewer.addEventListener("close", () => {
     playback(false);
     openingMotion = null;
+    returnMotion?.cancel();
+    returnMotion = null;
     slideMotion?.cancel();
     slideMotion = null;
     shell.getAnimations?.().forEach((animation) => animation.cancel());
@@ -349,8 +450,11 @@
     document.documentElement.classList.remove("viewer-open");
     stage.replaceChildren();
     currentImage = null;
+    sourceImage = null;
+    sourcePhoto = null;
     closing = false;
     opener?.focus({ preventScroll: true });
+    window.scrollTo(sourceScroll);
   });
   viewer.addEventListener("cancel", (event) => {
     event.preventDefault();
