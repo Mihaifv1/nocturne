@@ -279,8 +279,8 @@
     group = selection;
     activeIndex = requestedIndex = index;
     const photo = group[index];
-    // The editorial cover crops the photograph, so use its visible frame.
-    sourceImage = autoplay ? null : thumbnail.closest(".facade") || thumbnail;
+    // Use the visible frame when a cover crops the photograph.
+    sourceImage = autoplay ? null : thumbnail.closest(".facade, [data-photo-frame]") || thumbnail;
     sourcePhoto = photo;
     const origin = sourceImage?.getBoundingClientRect();
     currentImage = makePoster(photo, thumbnail.currentSrc || photo.image.src);

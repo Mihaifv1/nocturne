@@ -28,9 +28,10 @@
   <link rel="preload" href="./fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./site.css?v=4">
+  <link rel="stylesheet" href="./site.css?v=5">
   <link rel="stylesheet" href="./portfolio.css?v=4">
-  <script defer src="./portfolio.js?v=4"></script>
+  <script defer src="./portfolio.js?v=5"></script>
+  <link rel="stylesheet" href="./nocturne.css">
   <script defer src="./site.js?v=4"></script>
 </head>
 <body class="nocturne" id="top">
@@ -41,24 +42,29 @@
     <a class="about-link" href="#about" aria-haspopup="dialog">Despre mine <svg aria-hidden="true" class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </header>
   <main>
-    <section class="intro" aria-labelledby="collection-title">
-      <div class="prologue">
-        <div class="volume"><svg aria-hidden="true" class="emblem moon" width="24" height="24" viewBox="0 0 88 88" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M42 17a26 26 0 1 0 25 36A25 25 0 0 1 42 17Z"/>
-    <g class="spark" transform="translate(57 31) scale(1.25)"><path fill="currentColor" stroke="none" d="M0-9Q.8-.9 7 0 1 1 0 9-1 1-7 0-.8-.9 0-9Z"/></g>
-    <g transform="translate(72 16) scale(.56)"><path fill="currentColor" stroke="none" d="M0-9Q.8-.9 7 0 1 1 0 9-1 1-7 0-.8-.9 0-9Z"/></g>
-    <g transform="translate(74 43) scale(.45)"><path fill="currentColor" stroke="none" d="M0-9Q.8-.9 7 0 1 1 0 9-1 1-7 0-.8-.9 0-9Z"/></g>
-    <circle cx="54" cy="12" r="1.2" fill="currentColor" stroke="none"/></svg> <span>Vol. I</span></div>
+    <section class="night-cover" aria-labelledby="collection-title">
+      <div class="night-opening">
+        <a class="night-frame" data-view-photo data-photo-frame href="./photos/DSCF0116.jpg" aria-label="Mărește fotografia Orașul, după ore">
+          <img src="./photos/DSCF0116-small.jpg" srcset="./photos/DSCF0116-small.jpg 640w, ./photos/DSCF0116.jpg 1542w" sizes="100vw"
+    width="1542" height="1028" alt="Un pieton traversează strada printre farurile a două mașini și reflexiile lor pe asfalt." fetchpriority="high" decoding="async" draggable="false">
+          <span class="frame-caption">Orașul, după ore <svg aria-hidden="true" class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span>
+        </a>
         <h1 id="collection-title">Nocturne</h1>
-        <p>Pe străzi, mă uit după lumina din ferestre, după faruri și umbre. Dincolo de oraș, ridic aparatul spre stele.</p>
-        <div class="actions">
+      </div>
+      <div class="night-notes">
+        <div class="night-copy">
+          <p>Pe străzi, mă uit după lumina din ferestre, după faruri și umbre. Dincolo de oraș, ridic aparatul spre stele.</p>
+          <div class="actions">
           <a class="jump" href="#archive"><svg aria-hidden="true" class="arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg> Vezi fotografiile</a>
           <button type="button" class="show-reel" hidden><svg aria-hidden="true" class="play" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M6.5 3.5 21 12 6.5 20.5Z"/></svg> Prezentare</button>
         </div>
-      </div>
-      <div class="plates">
-        <a data-view-photo href="./photos/DSCF0116.jpg" aria-label="Mărește fotografia Orașul, după ore"><img src="./photos/DSCF0116-small.jpg" srcset="./photos/DSCF0116-small.jpg 640w, ./photos/DSCF0116.jpg 1542w" sizes="(max-width: 760px) 94vw, 57vw"
-    width="1542" height="1028" alt="Un pieton traversează strada printre farurile a două mașini și reflexiile lor pe asfalt." fetchpriority="high" decoding="async" draggable="false"><span><svg aria-hidden="true" class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></span></a>
+        </div>
+        <a class="night-sky" data-view-photo href="./photos/M31_camp.jpg" aria-label="Mărește fotografia Andromeda (M31)">
+          <img src="./photos/M31_camp-small.jpg" srcset="./photos/M31_camp-small.jpg 640w, ./photos/M31_camp.jpg 1536w" sizes="(max-width: 520px) 38vw, 240px"
+    width="1536" height="1080" alt="Galaxia Andromeda, cu nucleul luminos și benzi întunecate de praf, într-un câmp de stele." loading="lazy" decoding="async" draggable="false">
+          <span><small>Astrofotografie</small><strong>Andromeda (M31)</strong></span>
+          <svg aria-hidden="true" class="" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+        </a>
       </div>
     </section>
     <section class="archive" id="archive" aria-label="Galerie Nocturne">

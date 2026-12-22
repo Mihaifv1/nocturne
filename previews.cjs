@@ -31,13 +31,16 @@ async function capture(browser, key) {
     .volume .emblem { width: 64px; height: 64px }
     .plates { margin-top: -48px }
     .diurne .masthead, .proof span { display: none }
+    body.nocturne .masthead, .frame-caption, .night-notes { display: none }
+    body.nocturne .night-cover { margin: 0 }
+    body.nocturne .night-opening { block-size: 630px }
     .diurne .edition { margin: 30px 42px }
     .diurne .spread { min-height: 570px }
     .diurne .foreword::after { content: "Mihai  /  Jurnal fotografic"; display: block; margin-top: 32px; font-size: 19px; font-weight: 600 }
   ` });
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.querySelectorAll(".scene img, .plates img, .edition img")].map(img => img.decode()));
+    await Promise.all([...document.querySelectorAll(".scene img, .night-frame img, .edition img")].map(img => img.decode()));
   });
   await page.screenshot({ path: join(__dirname, "previews", key + ".jpg"), quality: 91 });
   await page.close();

@@ -189,9 +189,9 @@ a:hover .mark { transform: rotate(90deg) }
   @keyframes unfurl { from { opacity: 0; transform: translateY(16px) scale(.98) } }
   @view-transition { navigation: auto }
   .signature { view-transition-name: signature }
-  .nocturne :is(.plates a:first-child, .scene) { view-transition-name: night-frame }
+  .nocturne :is(.night-frame, .scene) { view-transition-name: night-frame }
   .diurne :is(.facade, .scene) { view-transition-name: day-frame }
-  .nocturne :is(.selection h2, .intro h1) { view-transition-name: night-name }
+  .nocturne :is(.selection h2, .night-opening h1) { view-transition-name: night-name }
   ::view-transition-group(*) { animation-duration: .68s; animation-timing-function: cubic-bezier(.65, 0, .18, 1) }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .4s }
 }

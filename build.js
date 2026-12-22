@@ -93,9 +93,9 @@ function documentPage(key, title, description, content) {
   <link rel="preload" href="./fonts/instrument-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./fonts/fonts.css">
-  <link rel="stylesheet" href="./site.css?v=4">
-  ${home ? '<link rel="stylesheet" href="./covers.css?v=4">' : '<link rel="stylesheet" href="./portfolio.css?v=4">\n  <script defer src="./portfolio.js?v=4"></script>'}
-  ${key === "diurne" ? '<link rel="stylesheet" href="./editorial.css">\n  ' : ""}<script defer src="./site.js?v=4"></script>
+  <link rel="stylesheet" href="./site.css?v=5">
+  ${home ? '<link rel="stylesheet" href="./covers.css?v=4">' : '<link rel="stylesheet" href="./portfolio.css?v=4">\n  <script defer src="./portfolio.js?v=5"></script>'}
+  ${home ? "" : `<link rel="stylesheet" href="./${key === "diurne" ? "editorial" : "nocturne"}.css">\n  `}<script defer src="./site.js?v=4"></script>
 </head>
 <body class="${key}" id="top">
   <a class="skip" href="#${home ? "portfolios" : "archive"}">${home ? "Alege un portofoliu" : "Sari la fotografii"}</a>
@@ -195,15 +195,25 @@ function dayCover(set) {
 function intro(key, set) {
   if (key === "diurne") return dayCover(set);
   const lead = find(set, set.covers[0]);
-  return `<section class="intro" aria-labelledby="collection-title">
-      <div class="prologue">
-        <div class="volume">${emblem(key)} <span>Vol. I</span></div>
+  const andromeda = find(set, "M31_camp");
+  return `<section class="night-cover" aria-labelledby="collection-title">
+      <div class="night-opening">
+        <a class="night-frame" data-view-photo data-photo-frame href="${url(lead)}" aria-label="Mărește fotografia ${escapeText(lead.title)}">
+          ${picture(lead, "100vw", true)}
+          <span class="frame-caption">${escapeText(lead.title)} ${diagonal}</span>
+        </a>
         <h1 id="collection-title">${set.title}</h1>
-        <p>${set.description}</p>
-        ${actions()}
       </div>
-      <div class="plates">
-        <a data-view-photo href="${url(lead)}" aria-label="Mărește fotografia ${escapeText(lead.title)}">${picture(lead, "(max-width: 760px) 94vw, 57vw", true)}<span>${diagonal}</span></a>
+      <div class="night-notes">
+        <div class="night-copy">
+          <p>${set.description}</p>
+          ${actions()}
+        </div>
+        <a class="night-sky" data-view-photo href="${url(andromeda)}" aria-label="Mărește fotografia ${escapeText(andromeda.title)}">
+          ${picture(andromeda, "(max-width: 520px) 38vw, 240px")}
+          <span><small>Astrofotografie</small><strong>${escapeText(andromeda.title)}</strong></span>
+          ${diagonal}
+        </a>
       </div>
     </section>`;
 }

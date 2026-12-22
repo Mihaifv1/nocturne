@@ -1,0 +1,89 @@
+.night-cover { margin: 0 var(--gutter) clamp(2.5rem, 5vw, 6rem) }
+.night-opening {
+  position: relative;
+  isolation: isolate;
+  block-size: clamp(24rem, 65svh, 52rem);
+  background: #1d130d;
+}
+.night-frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.night-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80% }
+.night-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #180e09c9, #180e0996 12%, #180e0940 29%, transparent 52%, transparent 72%, #180e0963 91%, #180e09ae);
+}
+.night-opening h1 {
+  position: absolute;
+  top: clamp(1.25rem, 3.8vw, 5rem);
+  left: clamp(1rem, 4vw, 5rem);
+  font: 400 clamp(4.5rem, 13vw, 16rem)/.87 var(--serif);
+  letter-spacing: -.045em;
+  color: var(--cream);
+  pointer-events: none;
+  text-shadow: 0 .025em .22em #28170db3;
+}
+.frame-caption {
+  position: absolute;
+  z-index: 1;
+  bottom: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .5rem .75rem;
+  color: var(--cream);
+  background: #21150ee0;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.frame-caption svg, .night-sky > svg { width: 1.15rem; height: 1.15rem; flex: none }
+.night-frame:focus-visible { z-index: 1; outline-offset: -5px }
+.night-notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(1.75rem, 6vw, 7rem);
+  border-top: 1px solid var(--line);
+  margin-top: clamp(1rem, 2vw, 2.5rem);
+  padding-top: clamp(1.25rem, 2.8vw, 3rem);
+}
+.night-copy p {
+  font: 400 clamp(1.6rem, 2.55vw, 3.4rem)/1.16 var(--serif);
+  max-width: 33ch;
+  text-wrap: pretty;
+}
+.night-copy .actions { margin-top: .8rem }
+.night-sky {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .9fr) auto;
+  align-items: center;
+  gap: min(1.2rem, 3vw);
+  cursor: zoom-in;
+}
+.night-sky img { width: 100%; aspect-ratio: 1.65; object-fit: cover; border: 1px solid var(--line) }
+.night-sky small { display: block; color: var(--gold); font-size: .76rem; font-weight: 650; overflow-wrap: anywhere }
+.night-sky strong { font: 400 clamp(1.25rem, 2.4vw, 2.6rem)/1.1 var(--serif); overflow-wrap: anywhere }
+.night-sky > svg, .frame-caption svg { transition: transform .24s var(--ease) }
+.night-sky:is(:hover, :focus-visible) > svg, .night-frame:is(:hover, :focus-visible) .frame-caption svg { transform: translate(2px, -2px) }
+@media (max-width: 760px) {
+  .night-opening { block-size: auto; aspect-ratio: 1.12 }
+  .night-opening h1 { font-size: 19vw }
+  .night-frame img { object-position: 44% 58% }
+  .night-notes { grid-template-columns: minmax(0, 1fr) }
+  .night-sky { grid-template-columns: min(38%, 10rem) minmax(0, 1fr) auto }
+  .frame-caption { right: .5rem; bottom: .5rem; max-width: calc(100% - 1rem) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-opening h1 { animation: night-title .7s var(--ease) both }
+  @keyframes night-title {
+    from { opacity: 0; transform: translateY(8%); clip-path: inset(0 0 100%) }
+    to { opacity: 1; transform: none; clip-path: inset(0 -5% -5%) }
+  }
+}
